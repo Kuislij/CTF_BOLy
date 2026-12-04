@@ -1,0 +1,13 @@
+{
+  "stage": 12,
+  "requests": 4,
+  "observations": [
+    "One GET source and three reconcile requests",
+    "Original, ds:KeyName and ds:RetrievalMethod all yielded HTTP 422"
+  ],
+  "reconcile": "Historic authorization reference missing",
+  "token_returned": false,
+  "flag_found": false,
+  "source": "User-provided Stage dump; summarized findings, no raw XML, cookie or signature",
+  "date": "2026-12-04"
+}
