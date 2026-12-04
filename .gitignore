@@ -1,0 +1,20 @@
+# Локальные дампы, потенциально содержащие секреты или ответы с флагами
+*.zip
+*.7z
+*.rar
+*_dump/
+*_dump.*
+*.pcap
+*.pcapng
+*.har
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+# Дополнительные локальные данные, не публикуемые по умолчанию
+evidence-local/
+secrets/
+flags/
