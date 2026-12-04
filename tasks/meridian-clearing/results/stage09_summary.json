@@ -1,0 +1,13 @@
+{
+  "stage": 9,
+  "requests": 12,
+  "observations": [
+    "Eight guessed private file paths tested through XML preview; responses were 200 with empty narrative, not proof of file existence",
+    "Original, ledgerProfile and integrationCatalog variants all rejected at reconcile"
+  ],
+  "reconcile": "Historic authorization reference missing",
+  "token_returned": false,
+  "flag_found": false,
+  "source": "User-provided Stage dump; summarized findings, no raw XML, cookie or signature",
+  "date": "2026-12-04"
+}
