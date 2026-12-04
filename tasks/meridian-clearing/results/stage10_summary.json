@@ -1,0 +1,15 @@
+{
+  "stage": 10,
+  "requests": 14,
+  "observations": [
+    "Original and six XML structure variants tested",
+    "ds:Object, ds:SignatureProperty, archive-before-active, unsigned-before-signed preview accepted where applicable",
+    "Two Operations blocks rejected at preview",
+    "No new reconciliation error on accepted variants"
+  ],
+  "reconcile": "Historic authorization reference missing",
+  "token_returned": false,
+  "flag_found": false,
+  "source": "User-provided Stage dump; summarized findings, no raw XML, cookie or signature",
+  "date": "2026-12-04"
+}
