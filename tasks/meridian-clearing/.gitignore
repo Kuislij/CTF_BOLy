@@ -1,0 +1,8 @@
+# Keep raw captures and possible secrets out of the team repository
+**/*_dump.zip
+**/trace.json
+**/payloads/
+**/__pycache__/
+**/*.pyc
+*.env
+.env
