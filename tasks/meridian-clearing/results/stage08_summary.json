@@ -1,0 +1,16 @@
+{
+  "stage": 8,
+  "requests": 20,
+  "observations": [
+    "Fresh signed XML obtained from server",
+    "Mutating SignatureValue returned Signature verification failed",
+    "Mutating DigestValue returned Reference digest mismatch",
+    "Archived/release preview variants did not yield reconciliation token",
+    "Probed separate authorization routes; no working authorization API discovered"
+  ],
+  "reconcile": "Historic authorization reference missing",
+  "token_returned": false,
+  "flag_found": false,
+  "source": "User-provided Stage dump; summarized findings, no raw XML, cookie or signature",
+  "date": "2026-12-04"
+}
