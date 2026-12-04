@@ -1,0 +1,14 @@
+{
+  "stage": 11,
+  "requests": 11,
+  "observations": [
+    "Nine reconcile checks including original and route-context mutations",
+    "Preview can show ESCROW-AUDIT-71 release",
+    "Origin, Destination, ARCHIVE and compatibility changes did not resolve missing historical reference"
+  ],
+  "reconcile": "Historic authorization reference missing",
+  "token_returned": false,
+  "flag_found": false,
+  "source": "User-provided Stage dump; summarized findings, no raw XML, cookie or signature",
+  "date": "2026-12-04"
+}
