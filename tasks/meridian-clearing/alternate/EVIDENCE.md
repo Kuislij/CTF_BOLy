@@ -141,3 +141,13 @@ Source GitHub Actions run 47513387257/job 145653480581 (2026-12-05). GET publish
 | New self-signature from foreign key + same `ds:RSAKeyValue` | 422 | `Signature verification failed` |
 
 **Interpretation:** issuer-key trust pinning holds in this controlled test. This is negative evidence for KeyInfo substitution, not evidence that historic authorization is available or the signature could be forged. No commit/release/token/flag. Structured result `results/alt09_target.json`.
+
+
+## New direct and archival evidence (2026-12-05)
+| Experiment | Proven fact | Exclusions / limitations |
+|---|---|---|
+| ALT-011 | Original 422 historic auth missing; RSA2048 forged signature verified locally but backend replied 422 signature verification failed with supplied RSAKeyValue | Supports issuer-key pinning but does not reveal key selection implementation; no token or flag |
+| ALT-012 | Unsigned Narrative `{{7*7}}` returned verbatim by preview HTTP 200 | No Jinja arithmetic execution in this context; other fields/renders untested |
+| ALT-013 | Historical GET/POST response header sets in archived `manifest.json` / `trace.json` have no custom authorization `Link` or `X-*` metadata; four `reconcile` 422 have standard five headers only | No live probe for this check; historical subset only |
+
+Sources: GitHub Actions runs 47513650617 and 47513794351; local raw archival handoff ZIP, `results/alt11_keyinfo_target.json`, `results/alt12_ssti_safe_target.json`. No raw signed documents or secrets published.
