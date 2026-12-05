@@ -1,0 +1,19 @@
+name: Meridian ALT007 encrypted origin check
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt07.yml
+permissions:
+  contents: read
+jobs:
+  source-origin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run 2 bounded XXE checks; encrypt response locally before printing
+        shell: bash
+        run: |
+          python3 tasks/meridian-clearing/alternate/meridian_alt07_git_metadata.py
