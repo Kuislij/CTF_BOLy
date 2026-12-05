@@ -1,0 +1,20 @@
+{
+  "stage": 18,
+  "validation_type": "offline only",
+  "timestamp_utc": "2026-12-05",
+  "total_cases": 36,
+  "groups": {
+    "baseline": 2,
+    "precedence": 12,
+    "text_encoding": 14,
+    "selectors": 8
+  },
+  "checks": [
+    "XML syntax validated after locally substituting DTD entities; no external file access",
+    "Signed instruction bytes preserved identically in all 36 variants",
+    "Exclusive XML canonicalization SHA256 of original signed instruction matched DigestValue: yx5cba6hpweVUq2T0JnHBPW8RB7c5B8EoL65fz352AQ=",
+    "No network requests sent during these checks"
+  ],
+  "remote_test_status": "not yet performed",
+  "reconciliation_token_returned": false
+}
