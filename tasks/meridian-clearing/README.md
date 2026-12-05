@@ -52,3 +52,11 @@ py scripts/stage12_keyinfo.py 89.108.127.99 8097
 ## Stage 14 — подготовлено, удалённый результат ожидается
 
 [Stage 14: Batch vs Package](scripts/stage14_batch_binding.py) сравнивает оригинал и шесть комбинаций активного `Batch` и заголовочного `Package`; подписанная `INST-071-A` сохранена. Запуск: `py scripts/stage14_batch_binding.py 89.108.127.99 8097`. Пишет только `meridian_stage14_summary.json`, без `commit` и сохранения секретов. Локальная генерация всех семи XML проверена; сервера Stage 14 ещё не касались.
+
+## Stage 14 — подтверждено 5 декабря 2026
+
+Из семи результатов `reconcile` оригинал, `wrapped_same_batch` и `active_071_header_999` вернули `422 Historic authorization reference missing`. Во всех четырёх случаях, где **активный** `Instruction/Batch` заменён на `CLR-2610-999` или `CLR-2610-068`, сервер отвечает `422 Batch routing mismatch`, **независимо от совпадения Header/Package**. Следовательно, проверки активного Batch не определяются одним лишь заголовком; точный источник (подписанная инструкция либо внутренний реестр) ещё не установлен. См. [results/stage14_summary.json](results/stage14_summary.json).
+
+## Stage 15 — подготовлено, удалённый результат ещё не получен
+
+Следующая проверка — **по одному изменять поля текущей инструкции**, оставляя Batch 071 и оригинальную подписанную инструкцию неизменными: Account, Operation, Amount, Currency. [Скрипт Stage 15](scripts/stage15_posting_fields.py) формирует девять вариантов и только вызывает `reconcile` (без `commit`). Локальная генерация XML и SHA-256 подписанного узла проверены. Запуск: `py scripts/stage15_posting_fields.py 89.108.127.99 8097`. Результат: `meridian_stage15_summary.json` без сырых XML и токенов.
