@@ -52,3 +52,8 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 ## E-ALT-007 — real external DTD canary (2026-12-05)
 
 **CONFIRMED_NEGATIVE:** GitHub Actions run 47512713737 (job 145651394674) confirmed harmless public DTD file is reachable from GitHub runner. POST `/api/imports/preview` using this HTTPS DTD in DOCTYPE returned HTTP 422 `Entity 'alt07' not defined`, and the benign canary was not expanded. One GET of original XML plus one POST, no secret files, reconcile or commit. This does not exclude other external DTD transports, but no attacker-controlled external DTD route is supported by current evidence. See Issue #8 and `results/alt07_target.json`.
+
+
+## E-ALT-008 — settled batch receipt cross-lookup (2026-12-05)
+
+**CONFIRMED_NEGATIVE:** three read-only GETs against the known receipt handler for registered **Settled** batch IDs `CLR-2610-068`, `CLR-2610-062`, `CLR-2610-058` all returned identical 404 `application/json` (30 bytes; SHA256 `ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c`). Therefore these settled batch IDs are not valid receipt identifiers. The pending batch 071 had already returned the same error in Stage22. No receipt ID, authorization, token or flag obtained. The one-time public encryption key was prepared to protect any positive data but was not used. See Issue #12 and `results/alt08_target.json`.
