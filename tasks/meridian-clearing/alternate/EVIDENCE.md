@@ -1,0 +1,31 @@
+# E-ALT-001 — target result from user-provided ZIP (5 Dec 2026)
+
+**Status:** CONFIRMED from user-provided target HTTP trace (5 GETs), **NEGATIVE** for new frontend authorization leads. Source: local `meridian_alt01_dump.zip`, not published to this public repository.
+
+## HTTP evidence (UTC 2026-12-05 10:09:01)
+
+| Request | Status | Bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| GET `/` | 200 | 8383 | `ad7c9f9853976a0aa9f9ac466176f3d7509aeadca71fe6b519f2bb48a4955b3b` |
+| GET `/receipts` | 404 | 207 | `e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80` |
+| GET `/settlements` | 404 | 207 | same 404 body hash |
+| GET `/static/app.js` | 200 | 3985 | `f03f9939b973a824894e8768fc09edaad0d51af55ad3153a28603881653fd1a1` |
+| GET `/static/app.js.map` | 404 | 207 | same 404 body hash |
+
+No HTTP 429; output `stopped=false`. Both 200 body hashes verified against actual members of supplied ZIP. The saved files were `raw/01__.bin` and `raw/02__static_app.js.bin`.
+
+## Confirmed client-side flow
+
+- `/receipts` and `/settlements` are **not independent page URLs**. The GET root HTML includes `<section id="receipts">` and `<section id="settlements">`; `view(id)` toggles classes on sections.
+- JS requests known `/api/batches`; only 071 has client-generated XML download `/api/documents/CLR-2610-071.xml`.
+- On XML selection the page enables three actions (preview, reconcile, commit); server-side enforcement must not be inferred from button state.
+- Reconcile sends POST XML; if response includes `reconciliation_token`, variable `reconciliationToken` is set.
+- Commit posts the same XML with `X-Meridian-Reconciliation: reconciliationToken`; this alone does not demonstrate token validity.
+- Receipt lookup is `GET /api/receipts/ + encodeURIComponent(id)`; id comes from user field or `receipt_id` in server response.
+- No dedicated historic-authorization lookup or alternate archive API is referenced by the downloaded JS. The source map at the linked .map path returned 404.
+
+**Important limitations:** The trace contains no successful reconcile or commit and no receipt ID. The absence of a client reference to historic authorization is not proof no server-side mechanism exists. `/api/receipts/<id>` is an already-known API path, **not** a newly discovered endpoint. No token, flag, or private source was obtained.
+
+## Decision
+
+Do not repeat GET /receipts, /settlements or /static/app.js.map without new evidence. Stop speculative receipt ID enumeration: client requires the identifier from a successful server submission. The next independent activity should be **offline cross-correlation of previously downloaded compatibility/source ZIPs**, not guessing more XML tags or authorization endpoints.
