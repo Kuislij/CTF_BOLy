@@ -109,3 +109,10 @@ This evidence rules out an unintended signed-reference digest mismatch as the re
 GitHub Actions one-shot run 47512347525, job 145650256852, 2026-12-05T11:01:56Z. The public source `GET /api/documents/CLR-2610-071.xml` returned HTTP 200, 1607 bytes, SHA-256 `a97cb21ccbe77020f9bea60393d6b4879187eb4f994eadb9e4f887dbdd25a7b1`. POST `/api/imports/preview` with the nested internal-subset parameter-entity variant returned HTTP 422, JSON `error: Document rejected` and `detail: PEReferences forbidden in internal subset, line 7, column 4 (<string>, line 7)`. No dependency-list narrative reflected, no token/flag.
 
 This negative result applies to **that one concrete payload**, not all possible external DTD techniques. Local `lxml 6.1.1/libxml2 2.14.6` behaves similarly, but target version is unknown. Recorded in `results/alt06_target.json` and actual GitHub Actions logs; no raw signed XML published.
+
+
+## E-ALT-007 — one-shot external DTD canary
+
+Source GitHub Actions run 47512713737, job 145651394674. The public DTD pinned on GitHub was fetched successfully from the runner (`Public DTD canary reachable: True`). A fresh document GET returned HTTP 200; preview POST with DOCTYPE pointing to that HTTPS DTD failed with HTTP 422, `Entity 'alt07' not defined, line 3, column 1461`. Marker `ALT07_CANARY_PUBLIC_STATIC_ONLY_20261205` was not reflected. No host file read, commit, receipt, token or flag. See `results/alt07_target.json`.
+
+This is negative only for this HTTPS URL, not a proof of universal network egress prevention. The previous historical compatibility log reports outbound fetch disabled, which is consistent but does not independently confirm the present resolver configuration.
