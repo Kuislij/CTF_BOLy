@@ -102,3 +102,10 @@ This evidence rules out an unintended signed-reference digest mismatch as the re
 **Ограничения:** подсчёты относятся только к трём доступным приватным архивам, а не ко всей истории сервера. Отдельные коды 429 в первичном manifest нельзя трактовать как отсутствие маршрута. Текст `RCPT-local` встречался в искусственном mock, **не** в настоящем подтверждённом receipt. Исходные ответы и подлинные подписи в публичный GitHub не добавлялись.
 
 См. `meridian_alt05_trace_audit.py`, `results/alt05_sanitized.json`. Это переоценка старой информации, а не новое сетевое подтверждение флага.
+
+
+## E-ALT-006 — confirmed remote nested parameter entity rejection
+
+GitHub Actions one-shot run 47512347525, job 145650256852, 2026-12-05T11:01:56Z. The public source `GET /api/documents/CLR-2610-071.xml` returned HTTP 200, 1607 bytes, SHA-256 `a97cb21ccbe77020f9bea60393d6b4879187eb4f994eadb9e4f887dbdd25a7b1`. POST `/api/imports/preview` with the nested internal-subset parameter-entity variant returned HTTP 422, JSON `error: Document rejected` and `detail: PEReferences forbidden in internal subset, line 7, column 4 (<string>, line 7)`. No dependency-list narrative reflected, no token/flag.
+
+This negative result applies to **that one concrete payload**, not all possible external DTD techniques. Local `lxml 6.1.1/libxml2 2.14.6` behaves similarly, but target version is unknown. Recorded in `results/alt06_target.json` and actual GitHub Actions logs; no raw signed XML published.
