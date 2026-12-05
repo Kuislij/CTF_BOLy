@@ -1,0 +1,40 @@
+name: Meridian CTF Stage32 response metadata evidence
+on:
+  push:
+    paths:
+      - '.github/workflows/meridian-stage32.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  http-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check HTTP metadata for documented reconciliation reference
+        run: |
+          python3 - <<'PY'
+          import json,re,time,urllib.request,urllib.error
+          BASE='http://89.108.127.99:8097'
+          FLAG=re.compile(rb'CTF365\{[^}\r\n]{1,250}\}')
+          def req(name,path,body=None):
+              r=urllib.request.Request(BASE+path,data=body,headers={'User-Agent':'Meridian-Stage32-ResponseHeaders/1.0','Accept':'application/json,application/xml,*/*',**({'Content-Type':'application/xml'} if body is not None else {})})
+              try:
+                  with urllib.request.urlopen(r,timeout=18) as z:status,content,headers=z.status,z.read(100000),dict(z.headers.items())
+              except urllib.error.HTTPError as z:status,content,headers=z.code,z.read(100000),dict(z.headers.items())
+              m=FLAG.search(content)
+              if m:print('REAL_FLAG_FOUND',m.group(0).decode('utf-8','replace'),flush=True)
+              allowed=('Allow','Link','Location','WWW-Authenticate','ETag','Vary','Retry-After','Content-Type','X-Meridian-Context','X-Meridian-Historic-Authorization','X-Request-Id')
+              safe={k:v[:140] for k,v in headers.items() if k.lower() in [x.lower() for x in allowed]}
+              print('HTTP_META',name,'status',status,'safe_headers',safe,'all_header_names',list(headers.keys()),flush=True)
+              try:obj=json.loads(content)
+              except ValueError:obj={}
+              if isinstance(obj,dict):print('JSON_KEYS',name,sorted(obj.keys()),'detail',str(obj.get('detail') or '')[:120],flush=True)
+              return status,content
+          status,source=req('signed_xml','/api/documents/CLR-2610-071.xml')
+          if status!=200:raise SystemExit(2)
+          time.sleep(13)
+          req('preview','/api/imports/preview',source)
+          time.sleep(13)
+          req('reconcile','/api/imports/reconcile',source)
+          PY
