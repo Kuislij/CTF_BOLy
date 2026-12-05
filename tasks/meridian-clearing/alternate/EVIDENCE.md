@@ -29,3 +29,20 @@ No HTTP 429; output `stopped=false`. Both 200 body hashes verified against actua
 ## Decision
 
 Do not repeat GET /receipts, /settlements or /static/app.js.map without new evidence. Stop speculative receipt ID enumeration: client requires the identifier from a successful server submission. The next independent activity should be **offline cross-correlation of previously downloaded compatibility/source ZIPs**, not guessing more XML tags or authorization endpoints.
+
+
+## E-ALT-003 (live, 2026-12-05 10:21:06 UTC)
+
+Source: private `meridian_alt03_dump.zip`; inspected `summary.json` and **all 7** `raw/*.bin` files. No 429. No POST requests.
+
+| Request | HTTP | Body hash / conclusion |
+|---|---:|---|
+| Published `compatibility/manifest.json` | 200 | `550ea68f4ea205ca06a338b32061c6c10ab8decdded385f39885befd7167950c` |
+| Published `clearing-migration-note.txt` | 200 | `9731fe260588d3ec976f8cee23002f37fc661b6a400f7908d3b701ce269914fb` |
+| Nonexistent compatibility path | 404 | `e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80` |
+| `compatibility/%6danifest.json` | 200 | Body **identical** to manifest control (305 bytes) |
+| `compatibility/%2e/manifest.json` | 404 | Identical generic 404 body |
+| `compatibility/x/%2e%2e/manifest.json` | 404 | Identical generic 404 body |
+| `compatibility/x%2f..%2fmanifest.json` | 404 | Identical generic 404 body |
+
+**Conclusion:** percent encoding of a filename letter is processed, but tested encoded dot/slash path forms do not resolve to the known document. The script correctly gated further probing: no parent-document alias or `/app/app.py` request was performed. No proof of universal path traversal prevention; this is a narrow negative test. Sanitized metadata in `results/alt03_sanitized.json`.
