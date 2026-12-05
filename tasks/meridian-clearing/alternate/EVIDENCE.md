@@ -129,3 +129,15 @@ GitHub Actions one-shot run 47513103341, job 145652613056. Three requests, all G
 | `CLR-2610-058` | 404 | application/json | 30 | same |
 
 Prior Stage22 pending `CLR-2610-071` yielded the same JSON 404. These responses rule out that **these four known batch IDs** are valid receipt lookup keys; they do not prove the absence of other receipt records. To protect any successful result, the GitHub workflow was set up to encrypt all non-404 bodies using a one-time public RSA key; none were received. Private key was never pushed. No raw target response, flag, or token published. See `results/alt08_target.json`.
+
+
+## E-ALT-009 — target enforces configured issuer key, not arbitrary KeyInfo
+
+Source GitHub Actions run 47513387257/job 145653480581 (2026-12-05). GET published signed XML 200, 1607 bytes. Offline validation within job confirmed exclusive-C14N digest of `INST-071-A` unchanged, `SignedInfo` canonical bytes identical, and new RSA PKCS#1 v1.5 SHA256 signature valid under generated key. Fresh POSTs:
+
+| Payload | HTTP | Detail |
+|---|---:|---|
+| Original issuer `SignatureValue` + foreign `ds:RSAKeyValue` | 422 | `Historic authorization reference missing` |
+| New self-signature from foreign key + same `ds:RSAKeyValue` | 422 | `Signature verification failed` |
+
+**Interpretation:** issuer-key trust pinning holds in this controlled test. This is negative evidence for KeyInfo substitution, not evidence that historic authorization is available or the signature could be forged. No commit/release/token/flag. Structured result `results/alt09_target.json`.
