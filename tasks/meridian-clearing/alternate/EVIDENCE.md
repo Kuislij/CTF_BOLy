@@ -116,3 +116,16 @@ This negative result applies to **that one concrete payload**, not all possible 
 Source GitHub Actions run 47512713737, job 145651394674. The public DTD pinned on GitHub was fetched successfully from the runner (`Public DTD canary reachable: True`). A fresh document GET returned HTTP 200; preview POST with DOCTYPE pointing to that HTTPS DTD failed with HTTP 422, `Entity 'alt07' not defined, line 3, column 1461`. Marker `ALT07_CANARY_PUBLIC_STATIC_ONLY_20261205` was not reflected. No host file read, commit, receipt, token or flag. See `results/alt07_target.json`.
 
 This is negative only for this HTTPS URL, not a proof of universal network egress prevention. The previous historical compatibility log reports outbound fetch disabled, which is consistent but does not independently confirm the present resolver configuration.
+
+
+## E-ALT-008 — settled batch receipt cross-lookup
+
+GitHub Actions one-shot run 47513103341, job 145652613056. Three requests, all GET and no modifications.
+
+| Receipt-path suffix | HTTP | Type | Bytes | Body SHA-256 |
+|---|---:|---|---:|---|
+| `CLR-2610-068` | 404 | application/json | 30 | `ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c` |
+| `CLR-2610-062` | 404 | application/json | 30 | same |
+| `CLR-2610-058` | 404 | application/json | 30 | same |
+
+Prior Stage22 pending `CLR-2610-071` yielded the same JSON 404. These responses rule out that **these four known batch IDs** are valid receipt lookup keys; they do not prove the absence of other receipt records. To protect any successful result, the GitHub workflow was set up to encrypt all non-404 bodies using a one-time public RSA key; none were received. Private key was never pushed. No raw target response, flag, or token published. See `results/alt08_target.json`.
