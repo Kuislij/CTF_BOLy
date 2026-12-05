@@ -69,3 +69,7 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 - **E-ALT-012 (LIVE):** harmless literal `{{7*7}}` in unsigned Narrative returned unchanged in preview HTTP 200; no Jinja SSTI evaluation. Run 47513794351; `results/alt12_ssti_safe_target.json`.
 - **E-ALT-013 (OFFLINE ONLY):** raw historical `meridian_probe_dump.zip/trace.json` includes 4 reconcile 422 responses whose headers contain only `Server, Date, Connection, Content-Type, Content-Length`. Initial recon manifest includes no custom Link/authorization headers in public 200 responses. The attempted live-header script was blocked and was **not run**.
 No validated flag, reconciliation token or historic authorization reference. Main branch independently reproduced pinned signing key and is investigating grounded historical-reference IDs; do not duplicate.
+
+## E-ALT-013 (2026-12-05): evidence-boundary analysis
+
+Reviewed exact recently added ALT-006 through ALT-012 and main Stage 22–29 GitHub records. This is OFFLINE_REVIEW only: zero new requests. The immediate blocker remains a **real historic authorization reference**, not an unverified claim that XML signing, cookie/session initialization, receipt IDs, or client-state reuse works. See `notes/AUTHORIZATION_GAP_MATRIX.md` for concrete confirmed errors and per-hypothesis limits. Main Stage29 workflow is prepared; no server result was present at last check. Do not duplicate its probes.
