@@ -67,3 +67,18 @@ Source: private `meridian_alt03_dump.zip`; inspected `summary.json` and **all 7*
 **Important limits:** The successful external DTD case relies on owning a local DTD; the CTF target does not have a verified attacker-writable or controlled external DTD. In-band source exfiltration of arbitrary Python text is unproven. This result cannot be presented as a live server bypass.
 
 Reproduction: `meridian_alt04_lxml_offline.py`; structured output `results/alt04_local.json`.
+
+
+## E-ALT-005 — 38 historic XML digests verified offline (2026-12-05)
+
+Source: raw XML and trace.json files inside the private historic participant archive `meridian_ctf_handoff(1).zip`, not mere filenames or previous summaries. Calculation: exclusive XML C14N (without comments) of the *one* element whose `Id` matches `ds:Reference/@URI`, SHA256 then base64 vs `ds:DigestValue`.
+
+| Source | XML payloads | Declared digest matches | Active `release` | Signed ≠ active | Previously `422 Historic authorization reference missing` |
+|---|---:|---:|---:|---:|---:|
+| Stage 3 | 21 | 21 | 21 | 21 | 21 |
+| Stage 4 | 17 | 17 | 17 | 17 | 17 |
+| **Total** | **38** | **38** | **38** | **38** | **38** |
+
+Original valid digest is `yx5cba6hpweVUq2T0JnHBPW8RB7c5B8EoL65fz352AQ=`; calculated canonical digest agrees for all 38. These historical signed documents were submitted to the real CTF previously, but the **digest audit itself is offline only**. RSA SignatureValue verification was *not* performed, and these snapshots may no longer be valid due to time/key changes (main Stage 20).
+
+This evidence rules out an unintended signed-reference digest mismatch as the reason for those specific 38 requests failing. It does not disclose where the historical authorization reference is stored or how it should be supplied. See sanitized `results/alt05_digest_audit.json` and reproducible `meridian_alt05_digest_audit.py`.
