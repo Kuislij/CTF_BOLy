@@ -1,0 +1,25 @@
+{
+  "experiment": "E-ALT-009",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions workflow run 47513387257 job 145653480581 at 2026-12-05T11:14:05Z",
+  "target_requests": 3,
+  "control": "GET published signed XML 200, 1607 bytes",
+  "local_crypto_check": "passed; signed-reference digest unchanged, self-signature verifies under generated RSA key",
+  "cases": [
+    {
+      "name": "original_signature_with_foreign_keyinfo",
+      "http": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "self_signed_with_foreign_keyinfo",
+      "http": 422,
+      "detail": "Signature verification failed",
+      "token_returned": false
+    }
+  ],
+  "interpretation": "Meridian verifies against configured trusted issuer key rather than blindly trusting arbitrary XMLDSig KeyInfo RSAKeyValue. This exact key-substitution attempt does not bypass signing; unknown historic authorization remains gate.",
+  "flag_found": false,
+  "raw_signed_xml_published": false
+}
