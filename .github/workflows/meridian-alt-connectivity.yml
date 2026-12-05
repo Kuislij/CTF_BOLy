@@ -1,0 +1,39 @@
+name: Meridian ALT connectivity (read-only)
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - '.github/workflows/meridian-alt-connectivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public CTF status only
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, os
+          target='http://89.108.127.99:8097/api/status'
+          req=urllib.request.Request(target,headers={'User-Agent':'Meridian-CTF-ALT-connection/1.0'})
+          try:
+              with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req,timeout=10) as r:
+                  body=r.read(80000)
+                  print('Connection available: yes')
+                  print('HTTP status:',r.status)
+                  print('Body bytes:',len(body))
+                  try:
+                      obj=json.loads(body)
+                      print('Known public fields:',sorted(obj) if isinstance(obj,dict) else type(obj).__name__)
+                  except ValueError:
+                      print('Body not JSON')
+          except urllib.error.HTTPError as e:
+              print('Connection available: yes; HTTP error:',e.code)
+          except (OSError,ValueError) as e:
+              print('Connection available: no')
+              print('Exception class:',type(e).__name__)
+          PY
