@@ -42,3 +42,8 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 В рамках отдельного анализа трёх уже сохранённых ZIP (`meridian_ctf_handoff(1).zip`, Stage 10 и Stage 12) изучено **10 реальных trace.json** и стартовый манифест разведки (59 строк). Никаких запросов к серверу. В этих трассах обнаружено 13 конкретных API-путей со статусами, включая **64 ответа 422 на reconcile** и **47 ответов 200 на preview**. Все пути с HTTP 200 уже известны по предыдущему исследованию. Нового источника historic authorization или валидного receipt ID не найдено.
 
 **Принципиально:** в прежних smoke-тестах была фиктивная квитанция `RCPT-local`; этот источник исключён из реальных подтверждений. Всего проигнорированы 16 файлов внутри mock/smoketest ZIP. Находка не свидетельствует о получении флага. См. `results/alt05_sanitized.json`, `meridian_alt05_trace_audit.py`, Issue #6.
+
+
+## E-ALT-006 — target result (2026-12-05)
+
+**CONFIRMED_NEGATIVE:** a one-shot GitHub Actions run (workflow run 47512347525) reached actual Meridian and issued one GET of published source XML (200, 1607 bytes) plus one safe POST to `preview` using an internal-subset nested parameter entity that referenced only the previously disclosed `/app/requirements.txt`. Target returned HTTP 422 `PEReferences forbidden in internal subset, line 7, column 4`. No `narrative` dependency text, token or flag. Thus this exact technique does not bypass the target parser; target library version remains unknown. GitHub Actions connectivity is confirmed and can support carefully bounded further tests. See Issue #7 and `results/alt06_target.json`.
