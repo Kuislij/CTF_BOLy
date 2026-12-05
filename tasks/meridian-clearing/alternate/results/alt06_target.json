@@ -1,0 +1,27 @@
+{
+  "experiment": "E-ALT-006",
+  "result_source": "GitHub Actions one-shot against actual Meridian target, run 47512347525, job 145650256852, 2026-12-05T11:01:56Z",
+  "status": "CONFIRMED_NEGATIVE",
+  "requests": 2,
+  "observations": [
+    {
+      "method": "GET",
+      "path": "/api/documents/CLR-2610-071.xml",
+      "status": 200,
+      "bytes": 1607,
+      "sha256": "a97cb21ccbe77020f9bea60393d6b4879187eb4f994eadb9e4f887dbdd25a7b1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/imports/preview",
+      "status": 422,
+      "error": "Document rejected",
+      "detail": "PEReferences forbidden in internal subset, line 7, column 4 (<string>, line 7)",
+      "known_requirements_reflected": false
+    }
+  ],
+  "conclusion": "Target libxml2 parser rejects this nested parameter-entity technique; no source exfiltration. Exact target library version undetermined. Test did not request app.py, secrets or flag.",
+  "token_observed": false,
+  "flag_found": false,
+  "raw_signed_xml_published": false
+}
