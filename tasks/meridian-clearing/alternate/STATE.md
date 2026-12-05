@@ -17,3 +17,14 @@ Do not re-run the same five GETs without changed deployment/source hashes, and d
 ## E-ALT-003 (2026-12-05, CONFIRMED_NEGATIVE)
 
 Reviewed real target ZIP `meridian_alt03_dump.zip` with seven HTTP GET responses. Public manifest and migration note returned 200; unknown file returned 404. Encoding filename letter `m` as `%6d` produced a byte-identical manifest (200); encoded dot/slash variants returned the same generic 404 as nonexistent control. Therefore `dot_alias_verified=false`, and the script **did not** request parent-path references or `app.py`. No flag/proof/token. Historic authorization still unknown. Avoid further ungrounded path guesses.
+
+
+## E-ALT-004 — offline lxml source-read feasibility (2026-12-05)
+
+**Status: LOCAL_TEST_ONLY / 9 of 9 checks match expectations; 0 live Meridian requests.**
+
+Using `lxml 6.1.1.0` with `libxml2 2.14.6`, local synthetic Python text containing `<` failed when inserted as a general external XML entity. An internal DTD subset attempting to join parameter entities into CDATA failed with `PEReferences forbidden in internal subset`. A separately controllable *external* DTD could wrap a synthetic `<`-containing file, but the same construction failed when the file included a raw `&`. A `data:` external DTD URL was not loaded. XInclude processed a local text file only when the application explicitly invoked `xinclude()`, unlike an ordinary XML parse.
+
+**No end-to-end remote file-source disclosure has been established.** Target `/app/app.py` remains unread; the previously observed target line-49 parse error was NOT re-tested. There is no evidence of an attacker-controlled external DTD on Meridian. Do not send speculative payloads solely because a local controlled-DTD fixture works.
+
+See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
