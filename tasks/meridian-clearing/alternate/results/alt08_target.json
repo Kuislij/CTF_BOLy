@@ -1,0 +1,33 @@
+{
+  "experiment": "E-ALT-008",
+  "source": "GitHub Actions workflow run 47513103341, job 145652613056, 2026-12-05",
+  "status": "CONFIRMED_NEGATIVE",
+  "method": "Read-only GET lookup of three known settled batch IDs in existing receipt handler",
+  "results": [
+    {
+      "id": "CLR-2610-068",
+      "status": 404,
+      "content_type": "application/json",
+      "bytes": 30,
+      "body_sha256": "ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c"
+    },
+    {
+      "id": "CLR-2610-062",
+      "status": 404,
+      "content_type": "application/json",
+      "bytes": 30,
+      "body_sha256": "ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c"
+    },
+    {
+      "id": "CLR-2610-058",
+      "status": 404,
+      "content_type": "application/json",
+      "bytes": 30,
+      "body_sha256": "ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c"
+    }
+  ],
+  "conclusion": "Even known settled batches cannot be retrieved by their batch IDs through /api/receipts/<id>; handler expects a separate receipt ID.",
+  "positive_responses": 0,
+  "no_tokens_or_flags": true,
+  "raw_responses_published": false
+}
