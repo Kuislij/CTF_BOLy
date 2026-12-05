@@ -1,0 +1,298 @@
+{
+  "stage": 18,
+  "utc": "2026-12-05T09:52:54.021139+00:00",
+  "source": "User-submitted Stage 18 results; no raw XML, cookie or token",
+  "hypothesis": "Validation order, entity text normalization and child selectors",
+  "results": [
+    {
+      "group": "baseline",
+      "name": "original_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "baseline",
+      "name": "wrapped_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "batch_bad_only",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "currency_bad_only",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "signature_bad_only",
+      "status": 422,
+      "detail": "Signature verification failed",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "digest_bad_only",
+      "status": 422,
+      "detail": "Reference digest mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "batch_bad_signature_bad",
+      "status": 422,
+      "detail": "Signature verification failed",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "batch_bad_digest_bad",
+      "status": 422,
+      "detail": "Reference digest mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "currency_bad_signature_bad",
+      "status": 422,
+      "detail": "Signature verification failed",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "currency_bad_digest_bad",
+      "status": 422,
+      "detail": "Reference digest mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "missing_batch_signature_bad",
+      "status": 422,
+      "detail": "Incomplete active instruction",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "missing_currency_digest_bad",
+      "status": 422,
+      "detail": "Incomplete active instruction",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "duplicate_signed_id_signature_bad",
+      "status": 422,
+      "detail": "Signature reference is ambiguous",
+      "token_returned": false
+    },
+    {
+      "group": "precedence",
+      "name": "missing_batch_currency_bad",
+      "status": 422,
+      "detail": "Incomplete active instruction",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_cdata",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_cdata",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_decimal_ncr",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_decimal_ncr",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_hex_ncr",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_hex_ncr",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_comment_split",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_comment_split",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_zero_width",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_zero_width",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_nbsp",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_nbsp",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "batch_internal_entity",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "text_encoding",
+      "name": "currency_internal_entity",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "same_uri_alias_batch",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "same_uri_alias_currency",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "wrong_uri_alias_batch",
+      "status": 422,
+      "detail": "Incomplete active instruction",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "wrong_uri_alias_currency",
+      "status": 422,
+      "detail": "Incomplete active instruction",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "nested_bad_batch_before_good",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "nested_bad_currency_before_good",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "no_ns_bad_batch_before_good",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "group": "selectors",
+      "name": "no_ns_bad_currency_before_good",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    }
+  ],
+  "analysis": {
+    "responses": {
+      "422: Historic authorization reference missing": 20,
+      "422: Batch routing mismatch": 4,
+      "422: Signature verification failed": 3,
+      "422: Reference digest mismatch": 3,
+      "422: Incomplete active instruction": 5,
+      "422: Signature reference is ambiguous": 1
+    },
+    "groups": {
+      "baseline": {
+        "422: Historic authorization reference missing": 2
+      },
+      "precedence": {
+        "422: Batch routing mismatch": 2,
+        "422: Signature verification failed": 3,
+        "422: Reference digest mismatch": 3,
+        "422: Incomplete active instruction": 3,
+        "422: Signature reference is ambiguous": 1
+      },
+      "text_encoding": {
+        "422: Historic authorization reference missing": 12,
+        "422: Batch routing mismatch": 2
+      },
+      "selectors": {
+        "422: Historic authorization reference missing": 6,
+        "422: Incomplete active instruction": 2
+      }
+    }
+  },
+  "conclusions": [
+    "Mandatory field checks precede cryptographic error when both faults are present",
+    "Ambiguous signature reference ID is rejected ahead of signature-value check",
+    "SignatureValue and digest errors precede routing mismatch",
+    "Batch/Currency routing mismatch precedes missing historic authorization",
+    "CDATA, numeric entities, comments and correct namespace aliases normalize to the same effective value",
+    "No reconciliation token or flag obtained"
+  ]
+}
