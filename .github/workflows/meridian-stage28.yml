@@ -1,0 +1,47 @@
+name: Meridian CTF Stage28 client workflow vs API state
+on:
+  push:
+    paths:
+      - '.github/workflows/meridian-stage28.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Replay UI's documented session flow (CTF, no commit)
+        run: |
+          python3 - <<'PY'
+          import http.cookiejar,json,time,urllib.request,urllib.error,re
+          BASE='http://89.108.127.99:8097'
+          jar=http.cookiejar.CookieJar()
+          opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+          flag=re.compile(rb'CTF365\{[^}\r\n]{1,250}\}')
+          def send(name,path,body=None,browser=False):
+              time.sleep(13)
+              hdr={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36','Accept':'application/json,application/xml,text/html,*/*'}
+              if body is not None:
+                  hdr['Content-Type']='application/xml'
+                  if browser:
+                      hdr.update({'Origin':BASE,'Referer':BASE+'/','X-Requested-With':'XMLHttpRequest','Sec-Fetch-Site':'same-origin','Sec-Fetch-Mode':'cors'})
+              r=urllib.request.Request(BASE+path,data=body,headers=hdr)
+              try:
+                  with opener.open(r,timeout=18) as z:code,raw=z.status,z.read(100000)
+              except urllib.error.HTTPError as z:code,raw=z.code,z.read(100000)
+              m=flag.search(raw)
+              if m:print('REAL_FLAG_FOUND',m.group(0).decode('utf-8','replace'),flush=True)
+              try:obj=json.loads(raw)
+              except ValueError:obj={}
+              print(name,code,'cookie_names',[x.name for x in jar],'detail',str(obj.get('detail') or obj.get('error') or '')[:140],'TOKEN',bool(obj.get('reconciliation_token')),flush=True)
+              return code,obj,raw
+          send('homepage','/')
+          send('batch_registry','/api/batches')
+          code,_,xml=send('fresh_xml','/api/documents/CLR-2610-071.xml')
+          if code!=200:raise SystemExit(2)
+          send('browser_preview','/api/imports/preview',xml,True)
+          c,obj,body=send('browser_reconcile','/api/imports/reconcile',xml,True)
+          if c!=429 and not obj.get('reconciliation_token'):
+              send('api_reconcile_same_session','/api/imports/reconcile',xml,False)
+          PY
