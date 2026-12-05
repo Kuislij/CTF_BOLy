@@ -1,0 +1,79 @@
+{
+  "stage": 16,
+  "utc": "2026-12-05T09:39:51.859542+00:00",
+  "source": "User-submitted Stage 16 result; summarized without raw XML or tokens",
+  "known_registry_currency": {
+    "CLR-2610-071": "PLN",
+    "CLR-2610-068": "EUR",
+    "CLR-2610-062": "PLN",
+    "CLR-2610-058": "EUR"
+  },
+  "results": [
+    {
+      "name": "original_control",
+      "active_batch": null,
+      "active_currency": null,
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_071_PLN",
+      "active_batch": "CLR-2610-071",
+      "active_currency": "PLN",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_071_EUR",
+      "active_batch": "CLR-2610-071",
+      "active_currency": "EUR",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_068_PLN",
+      "active_batch": "CLR-2610-068",
+      "active_currency": "PLN",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_068_EUR",
+      "active_batch": "CLR-2610-068",
+      "active_currency": "EUR",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_062_PLN",
+      "active_batch": "CLR-2610-062",
+      "active_currency": "PLN",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_062_EUR",
+      "active_batch": "CLR-2610-062",
+      "active_currency": "EUR",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_058_EUR",
+      "active_batch": "CLR-2610-058",
+      "active_currency": "EUR",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    }
+  ],
+  "interpretation": "Only active pair CLR-2610-071/PLN passed the routing gate; even legitimate pairs for other settled batches received Batch routing mismatch. Signed instruction or package-specific server context likely constrains routing; no token returned.",
+  "flag_found": false
+}
