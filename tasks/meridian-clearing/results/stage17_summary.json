@@ -1,0 +1,222 @@
+{
+  "stage": 17,
+  "utc": "2026-12-05T09:45:03.276070+00:00",
+  "hypothesis": "Validation precedence / normalization for active tuple, repeated fields and metadata",
+  "notes": "No commit. No raw XML, cookie or token persisted.",
+  "results": [
+    {
+      "group": "baseline",
+      "name": "original_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "control",
+      "name": "wrapped_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "normalization",
+      "name": "batch_leading_space",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "normalization",
+      "name": "batch_trailing_space",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "normalization",
+      "name": "batch_lowercase",
+      "status": 422,
+      "detail": "Batch routing mismatch"
+    },
+    {
+      "group": "normalization",
+      "name": "batch_newline",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "normalization",
+      "name": "currency_leading_space",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "normalization",
+      "name": "currency_trailing_space",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "normalization",
+      "name": "currency_lowercase",
+      "status": 422,
+      "detail": "Batch routing mismatch"
+    },
+    {
+      "group": "normalization",
+      "name": "currency_newline",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "missing_batch",
+      "status": 422,
+      "detail": "Incomplete active instruction"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "empty_batch",
+      "status": 422,
+      "detail": "Incomplete active instruction"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "duplicate_batch_good_first",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "duplicate_batch_good_last",
+      "status": 422,
+      "detail": "Batch routing mismatch"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "missing_currency",
+      "status": 422,
+      "detail": "Incomplete active instruction"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "empty_currency",
+      "status": 422,
+      "detail": "Incomplete active instruction"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "duplicate_currency_good_first",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "duplicate_currency_good_last",
+      "status": 422,
+      "detail": "Batch routing mismatch"
+    },
+    {
+      "group": "field_cardinality",
+      "name": "swapped_batch_currency_element_positions",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "active_identifier",
+      "name": "active_id_missing",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "active_identifier",
+      "name": "active_id_empty",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "active_identifier",
+      "name": "active_id_duplicate_signed",
+      "status": 422,
+      "detail": "Signature reference is ambiguous"
+    },
+    {
+      "group": "active_identifier",
+      "name": "active_id_case_variant",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "active_identifier",
+      "name": "active_id_alt",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "unsigned_header",
+      "name": "created_at_future",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "unsigned_header",
+      "name": "created_at_empty",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "unsigned_header",
+      "name": "created_at_missing",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "unsigned_header",
+      "name": "origin_empty",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "group": "unsigned_header",
+      "name": "destination_empty",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    }
+  ],
+  "analysis": {
+    "response_counts": {
+      "422: Historic authorization reference missing": 20,
+      "422: Batch routing mismatch": 4,
+      "422: Incomplete active instruction": 4,
+      "422: Signature reference is ambiguous": 1
+    },
+    "group_counts": {
+      "baseline": {
+        "422: Historic authorization reference missing": 1
+      },
+      "control": {
+        "422: Historic authorization reference missing": 1
+      },
+      "normalization": {
+        "422: Historic authorization reference missing": 6,
+        "422: Batch routing mismatch": 2
+      },
+      "field_cardinality": {
+        "422: Incomplete active instruction": 4,
+        "422: Historic authorization reference missing": 3,
+        "422: Batch routing mismatch": 2
+      },
+      "active_identifier": {
+        "422: Historic authorization reference missing": 4,
+        "422: Signature reference is ambiguous": 1
+      },
+      "unsigned_header": {
+        "422: Historic authorization reference missing": 5
+      }
+    },
+    "distinctive_cases": [
+      "missing_batch",
+      "empty_batch",
+      "missing_currency",
+      "empty_currency",
+      "active_id_duplicate_signed"
+    ]
+  },
+  "source": "User-submitted Stage 17 remote result, sanitized"
+}
