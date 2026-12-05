@@ -1,0 +1,64 @@
+{
+  "stage": 15,
+  "utc": "2026-12-05T09:35:14.060900+00:00",
+  "hypothesis": "Do Account, Operation, Amount, Currency have a distinct validation gate before historic authorization?",
+  "source": "User-submitted Stage 15 JSON (sanitized)",
+  "results": [
+    {
+      "name": "original_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "identity_wrapped",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "account_unrecognized",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "account_archive",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "operation_release",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "archive_account_release",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "amount_nonzero",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "currency_eur",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "operation_unknown",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    }
+  ],
+  "interpretation": "Changing Currency from PLN to EUR produces Batch routing mismatch; changing Account, Operation or Amount did not change missing historical authorization error. Suggests routing validation checks at least the active Batch and Currency, but cannot yet distinguish registry mapping from signed instruction binding.",
+  "flag_found": false
+}
