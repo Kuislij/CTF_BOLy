@@ -1,0 +1,18 @@
+name: Meridian ALT012 harmless template evaluation check
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt12.yml
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare literal Narrative against benign arithmetic result
+        run: |
+          python3 tasks/meridian-clearing/alternate/meridian_alt12_ssti_safe.py
