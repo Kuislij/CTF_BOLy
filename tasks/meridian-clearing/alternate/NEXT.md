@@ -81,3 +81,10 @@ The target accepts a normal fresh public signed XML GET, but rejects the nested-
 Harmless public HTTPS DTD did not resolve on the Meridian XML parser. Do not retry the same remote DTD or escalate to broad external URL guessing absent concrete support. An internally controlled external DTD is still **not** known on the target, so the ALT-004 external-DTD CDATA approach is not a demonstrated exploit.
 
 Main Stage 25 is concurrently testing historical-reference values; avoid overlapping it. Continue only with an independent, evidence-driven unknown reference source or novel parser semantics.
+
+
+## E-ALT-008 — completed; settled batch IDs not receipt IDs
+
+Three known settled batch references all produce identical JSON 404 from the existing receipt route, matching Stage22 pending batch 071. A real separate `RCPT-...` identifier is required for this lookup; guessing random 12-character IDs is not justified. Stop trying batch IDs as receipt keys.
+
+Current independently tested dead ends: client JS/sourcemap, a limited encoded document path canonicalization, classic and nested local DTD tricks, external HTTPS DTD canary, signed digest alterations, and settled batch receipt cross-lookup. Main Stage25 likewise returned `Historic authorization reference missing` for all 13 reference-value cases. The only strongly evidenced unresolved prerequisite is the actual historical authorization reference's format/source; avoid speculative large-scale brute forcing and fabricated flag claims.
