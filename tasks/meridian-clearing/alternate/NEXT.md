@@ -13,3 +13,21 @@
 4. If H-001 also returns only known 404s, focus on obtaining a *genuine* historical authorization source / documented format, rather than producing another XML mutation matrix.
 
 **Secrets policy:** target ZIP files, XML signatures, tokens and potential flags remain private. Public GitHub stores sanitized metadata and conclusions only.
+
+
+## E-ALT-003 — adaptive path canonicalization (PREPARED, NOT RUN)
+
+[Read-only script](meridian_alt03_paths.py); [issue #3](https://github.com/Kuislij/CTF_BOLy/issues/3).
+
+A narrowly controlled alternative to repeated XML guessing. First GET known published \`compatibility/manifest.json\`, \`clearing-migration-note.txt\`, and a nonexistent control. Then compare encoded aliases of the manifest byte-for-byte; only if an encoded dot-segment alias has identical bytes, attempt a parent-path reference to the **already published** migration note. Only if the latter matches exactly, check two encoded paths ending in the **already evidenced** \`app.py\`. No paths are enumerated.
+
+**Bounds:** no POST/commit, no auto-followed redirects, >=1.5 s delay, max 12 GET, stop on HTTP 429. ZIP raw bodies kept private; public repo gets sanitized results only.
+
+**Overlap caution:** the first researcher's H-001 \`meridian_stage12_paths.py\` is listed as prepared but its exact contents are not available in GitHub or the Library search, so exact test-set non-overlap cannot be proved. This ALT-003 specifically requires a *byte-identical positive published-file control* before attempting deeper reads. If H-001's exact cases become available and duplicate ALT-003, do not repeat it.
+
+Run on Windows from downloaded script directory:
+\`\`\`powershell
+py meridian_alt03_paths.py
+\`\`\`
+
+Upload \`meridian_alt03_dump.zip\` privately into this chat. **No live result yet.**
