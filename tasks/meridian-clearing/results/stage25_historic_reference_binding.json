@@ -1,0 +1,95 @@
+{
+  "stage": 25,
+  "utc": "2026-12-05",
+  "source": "Live GitHub Actions job 145651250753, run 47512669844; logs checked",
+  "target": "Organizer-authorized Meridian CTF at 89.108.127.99:8097",
+  "source_get_status": 200,
+  "source_size": 1607,
+  "requests": 13,
+  "results": [
+    {
+      "name": "original_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_historic_id",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_historic_batch",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_historic_escrow",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_historic_revision",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_authref_escrow",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_authref_batch",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_auth_record",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "original_auth_structure",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_historic_escrow",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_historic_batch",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_authref_escrow",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    }
+  ],
+  "analysis": {
+    "all_replies_same": true,
+    "token_found": false,
+    "conclusion": "Adding plausible historic-authorization references to original (not wrapped) XML did not change failure. Therefore the historic-authorization gate is not caused only by archive wrapping."
+  },
+  "note": "No commit requests were sent. No XML, private keys, cookies or proof tokens are included."
+}
