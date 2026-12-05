@@ -27,3 +27,7 @@
 - Повреждён `DigestValue`: `Reference digest mismatch`.
 - Stage 12 (original, KeyName, RetrievalMethod): во всех трёх `422 Historic authorization reference missing`.
 - Ни один этап 8–12 не выдал подтверждённый флаг или reconciliation token.
+
+## Stage 13: привязка пакета к авторизации (не выполнен на сервере)
+
+Запуск: `py scripts/stage13_record_binding.py 89.108.127.99 8097`. Сравнить пять ответов `reconcile`: оригинал, неизвестный `m:Header/m:Package`, пустой `Package`, отсутствующий `Package`, несовпадающий активный `m:Instruction/m:Batch` с оригинальным подписанным узлом в архиве. Если ответы отличаются, зафиксировать, какое условие проверяется раньше; если все совпадут, не повторять этот класс изменений. Вывод — `meridian_stage13_summary.json` без полного XML/токенов. Никакого `commit`.
