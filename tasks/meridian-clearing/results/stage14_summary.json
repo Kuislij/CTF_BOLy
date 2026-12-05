@@ -1,0 +1,52 @@
+{
+  "stage": 14,
+  "utc": "2026-12-05T09:31:18.751035+00:00",
+  "hypothesis": "Does Header/Package control active Batch routing, or the signed/registry batch?",
+  "source": "User-submitted Stage 14 JSON, summarized; no raw XML or token values",
+  "results": [
+    {
+      "name": "original_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "wrapped_same_batch",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    },
+    {
+      "name": "active_999_header_071",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "active_999_header_999",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "active_068_header_071",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "active_068_header_068",
+      "status": 422,
+      "detail": "Batch routing mismatch",
+      "token_returned": false
+    },
+    {
+      "name": "active_071_header_999",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false
+    }
+  ],
+  "interpretation": "Changing Header/Package does not remove Batch routing mismatch when active Batch differs from CLR-2610-071. This supports checking active Batch against something other than header alone; it does not identify whether the signed record or server registry is authoritative.",
+  "flag_found": false
+}
