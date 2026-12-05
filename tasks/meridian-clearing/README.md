@@ -96,3 +96,15 @@ py scripts/stage12_keyinfo.py 89.108.127.99 8097
 **Новый факт по старым ZIP:** два оригинальных подписанных XML из Stage 8 и Stage 10 байт-в-байт совпадают во всём, кроме `ds:SignatureValue`. Хеши подписи: `76ae3f66f93161d545d7` и `a658195578d229ff7f6d`. Нельзя автоматически считать это ротацией ключа; см. [notes/SIGNATURE_PROVENANCE.md](notes/SIGNATURE_PROVENANCE.md).
 
 [Stage 19](scripts/stage19_signature_lifecycle.py): 10 циклов GET свежего оригинала и POST неизменённого XML в `reconcile`; 4 служебных GET, всего **24 запроса** (или 25 при указании `--baseline-zip`). Сравниваются только SHA-256-хеши `SignatureValue` и `SignedInfo`, а также результат проверки старого исходного XML. Запуск из каталога scripts (нужны Stage 17/18 рядом): `py stage19_signature_lifecycle.py 89.108.127.99 8097`. Отчёт `meridian_stage19_summary.json`, без `commit` и сохранения подлинного XML/токенов.
+
+## Stage 19 — проверено 5 декабря 2026
+
+[Stage 19 summary](results/stage19_summary.json): десять свежих выдач подписанного XML идентичны по SignatureValue (`f4c490cd67092ed32312`, префикс SHA-256). Все десять `reconcile` → `422 Historic authorization reference missing`. Сохранённая ранее подпись из Stage 8 (`76ae3f66f93161d545d7`) при тех же подписанных данных возвращает `422 Signature verification failed`. **Ротация ключей — гипотеза, а не установленный факт.** По архивам также обнаружена промежуточная подпись Stage 10 с третьим хешем `a658195578d229ff7f6d`.
+
+## Stage 20 — подготовлено (удалённый результат ожидается)
+
+[Stage 20 multi-epoch](scripts/stage20_signature_epochs.py): сравнить исходный XML трёх подписных эпох (Stage 8 / Stage 10 / текущий) в версии 3.1 и режиме совместимости 2.4, как исходный документ и с архивной подписанной инструкцией. С двумя ZIP запланировано 15 `reconcile`, три `preview`, служебные GET; **никаких `commit`**. Запуск из папки `scripts/`:
+```powershell
+py stage20_signature_epochs.py 89.108.127.99 8097 --stage8 "meridian_stage8_real_dump(1).zip" --stage10 meridian_stage10_dump.zip
+```
+Два архива должны находиться рядом или пути указываются явно. При отсутствии архивов выполняются только проверки текущей подписи. На сервере Stage 20 ещё не выполнялся.
