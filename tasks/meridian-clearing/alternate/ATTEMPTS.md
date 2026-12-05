@@ -93,3 +93,10 @@
 - **E-ALT-011 / CONFIRMED_NEGATIVE / live 2026-12-05 11:17 UTC** — GET published XML 200; POST unchanged original `reconcile` 422 missing historic auth; POST locally valid self-signed RSA2048 `KeyInfo` XML 422 signature verification failed. Max 3 requests; no commit. Run 47513650617 job 145654300511; `results/alt11_keyinfo_target.json`. Signed reference digest preserved. No token.
 - **E-ALT-012 / CONFIRMED_NEGATIVE / live 2026-12-05 11:18 UTC** — GET original 200; POST preview with literal `{{7*7}}` Narrative 200, returned identical seven-character literal, not computed 49. Run 47513794351 job 145654736127; `results/alt12_ssti_safe_target.json`. No reconcile/commit.
 - **E-ALT-013 / OFFLINE_REVIEW ONLY** — audited response `headers` in original `meridian_dump.zip` manifest (59 entries) and `meridian_probe_dump.zip` trace (four 422 reconcile requests). No authorization Link/custom headers. A planned live probe was blocked before code publication, hence no network request. Issue #18.
+
+
+## E-ALT-014 — INVALID PROOF CONTROL (CONFIRMED_NEGATIVE)
+Live CI run 47514700866, job 145657556428, 2026-12-05 11:29 UTC. Two POSTs to `/api/imports/commit`, BOTH bodies intentionally invalid XML `<not-xml`, first without reconciliation header, second with bogus nonempty `ALT014_INVALID_NONCE`. Both 422 `Reconciliation proof expired or invalid`. No valid document or state mutation, no flag. Contrasts with previous Stage6 missing-token-only test. `results/alt14_proof_gate_target.json`.
+
+## E-ALT-015 — LOOPBACK ENTITY (CONFIRMED_NEGATIVE)
+Live CI run 47514892555, job 145658123723, 2026-12-05 11:31 UTC. GET published XML 200 / 1607 bytes; POST preview with one general external entity `SYSTEM "http://127.0.0.1:8097/api/status"` returned 422, network-related parser diagnostic, empty Narrative. Did not fetch a third-party host, scan internal ports or call reconcile/commit. This excludes the tested localhost public-status reflection, not every SSRF configuration. `results/alt15_loopback_xxe_target.json`.
