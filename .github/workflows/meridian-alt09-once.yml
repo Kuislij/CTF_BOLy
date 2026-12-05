@@ -1,0 +1,19 @@
+name: Meridian ALT-009 KeyInfo trust boundary
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt09-once.yml
+permissions:
+  contents: read
+jobs:
+  signed-keyinfo-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XML and cryptographic verification libraries
+        run: python3 -m pip install --quiet lxml cryptography
+      - name: Run three-request read-only key trust differential
+        run: python3 tasks/meridian-clearing/alternate/meridian_alt09_keyinfo.py
