@@ -104,3 +104,9 @@ Issuer-key substitution via document-supplied X509/RSAKeyValue has been rejected
 ## E-ALT-013 — next evidence gate
 
 Cross-track matrix saved at `notes/AUTHORIZATION_GAP_MATRIX.md` (Issue #20). Main Stage29 was prepared when last checked. **Wait for an actual new target signal** (historical authorization artifact, documented schema, or Stage29 error transition) before issuing further experiments. Stop speculative URL/XML/key/receipt enumerations. No new CTF server requests were made for ALT-013.
+
+
+## After ALT014–015
+Stop repeating generic proof-header guesses: `commit` rejects a bogus nonempty proof before even malformed XML parsing. Plain HTTP loopback XML external entity also failed in a targeted 2-request experiment, giving a network-related parser error. These do not resolve the historical authorization requirement.
+Main Stage29 (13 grounded historic-ref values) yielded 13 identical 422 responses; Stage31/32 pursue XML ID aliases and may yield new evidence — monitor their **actual server reports**, not just prepared scripts.
+**Actionable condition:** resume active exploitation only if a new *verified* authorization record/schema, server source snippet, functioning text-mode file read, or differing authoritative validation response appears. No real flag or reconciliation token. Keep future probes narrow, respect 429 and repository AGENTS.
