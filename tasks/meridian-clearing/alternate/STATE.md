@@ -28,3 +28,10 @@ Using `lxml 6.1.1.0` with `libxml2 2.14.6`, local synthetic Python text containi
 **No end-to-end remote file-source disclosure has been established.** Target `/app/app.py` remains unread; the previously observed target line-49 parse error was NOT re-tested. There is no evidence of an attacker-controlled external DTD on Meridian. Do not send speculative payloads solely because a local controlled-DTD fixture works.
 
 See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
+
+
+## E-ALT-005 — forensic digest audit (2026-12-05)
+
+**CONFIRMED from historical target evidence + independent offline digest recomputation; NO new requests.** Inspected actual raw XML and original HTTP trace JSON from 21 Stage 3 and 17 Stage 4 payloads. In **38/38**, the referenced `INST-071-A` node has correct SHA256 over exclusive XML canonicalization; **38/38** have a distinct active `ESCROW-AUDIT-71/release` instruction; **38/38** previously received HTTP 422 `Historic authorization reference missing`. The two nodes are different in every case. This rules out *accidental DigestValue alteration* as the explanation for these 38 errors, but not a signature key/issuer issue in future samples. It does NOT prove RSA signature success or posting permission.
+
+**Decision:** further XML wrapping without obtaining a real historic authorization source has very low discriminating value. The unmodified original also fails at historic authorization; server records/specification are the primary unknown. See Issue #5 and `results/alt05_digest_audit.json`. Do not publish raw handoff.
