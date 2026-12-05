@@ -1,0 +1,89 @@
+name: Meridian Stage25 - historic reference binding differential
+on:
+  push:
+    paths:
+      - .github/workflows/meridian-stage25-historic-reference.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Controlled CTF tests with unchanged issuer-signed instruction
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request,urllib.error,urllib.parse,time,re,json,datetime
+          base="http://89.108.127.99:8097"
+          route="/api/imports/reconcile"
+          doc="/api/documents/CLR-2610-071.xml"
+          agent="Meridian-Stage25-Differential/1.0"
+          def send(path,body=None,headers=None):
+              req=urllib.request.Request(base+path,data=body,headers={"User-Agent":agent,**({"Content-Type":"application/xml"} if body else {}),**(headers or {})},method="POST" if body else "GET")
+              try:
+                  with urllib.request.urlopen(req,timeout=14) as r: return r.status,r.read(200000)
+              except urllib.error.HTTPError as e:return e.code,e.read(200000)
+              except Exception as e:return -1,str(e).encode()
+          code,source=send(doc)
+          print("SOURCE HTTP",code,"size",len(source))
+          if code!=200:raise SystemExit(2)
+          match=re.search(rb'<m:Instruction Id="INST-071-A">.*?</m:Instruction>',source,re.S)
+          if not match or source.count(b'<m:Extensions/>')!=1: raise SystemExit("Source XML shape unexpected")
+          signed=match.group(0)
+          if source.count(signed)!=1:raise SystemExit("Signed instruction not unique")
+          def with_extension(xml,extension):
+              return xml.replace(b'<m:Extensions/>',b'<m:Extensions>'+extension+b'</m:Extensions>',1)
+          def original(extra):
+              return with_extension(source,extra.encode())
+          active=(b'<m:Instruction Id="INST-071-POST"><m:Batch>CLR-2610-071</m:Batch>'
+                  b'<m:Account>ESCROW-AUDIT-71</m:Account><m:Operation>release</m:Operation>'
+                  b'<m:Amount>0.00</m:Amount><m:Currency>PLN</m:Currency></m:Instruction>')
+          def wrapped(extra):
+              marker=b'<m:Operations>'+signed+b'</m:Operations>'
+              assert source.count(marker)==1
+              out=source.replace(marker,b'<m:Operations>'+active+b'</m:Operations>',1)
+              return with_extension(out,b'<m:Archive>'+signed+b'</m:Archive>'+extra.encode())
+          options=[
+             ("original_control",source),
+             ("original_historic_id",original("<m:HistoricAuthorizationRef>INST-071-A</m:HistoricAuthorizationRef>")),
+             ("original_historic_batch",original("<m:HistoricAuthorizationRef>CLR-2610-071</m:HistoricAuthorizationRef>")),
+             ("original_historic_escrow",original("<m:HistoricAuthorizationRef>ESCROW-AUDIT-71</m:HistoricAuthorizationRef>")),
+             ("original_historic_revision",original("<m:HistoricAuthorizationRef>MCL-31</m:HistoricAuthorizationRef>")),
+             ("original_authref_escrow",original("<m:AuthorizationRef>ESCROW-AUDIT-71</m:AuthorizationRef>")),
+             ("original_authref_batch",original("<m:AuthorizationRef>CLR-2610-071</m:AuthorizationRef>")),
+             ("original_auth_record",original("<m:HistoricAuthorization Ref=\"ESCROW-AUDIT-71\"/>")),
+             ("original_auth_structure",original("<m:AuthorizationHistory><m:Authorization Ref=\"ESCROW-AUDIT-71\"/></m:AuthorizationHistory>")),
+             ("wrapped_control",wrapped("")),
+             ("wrapped_historic_escrow",wrapped("<m:HistoricAuthorizationRef>ESCROW-AUDIT-71</m:HistoricAuthorizationRef>")),
+             ("wrapped_historic_batch",wrapped("<m:HistoricAuthorizationRef>CLR-2610-071</m:HistoricAuthorizationRef>")),
+             ("wrapped_authref_escrow",wrapped("<m:AuthorizationRef>ESCROW-AUDIT-71</m:AuthorizationRef>")),
+          ]
+          summary=[]
+          for i,(name,xml) in enumerate(options):
+              if i and i%5==0:
+                  print("COOL DOWN 75s after 5 requests",flush=True);time.sleep(75)
+              if i:time.sleep(4.0)
+              if xml.count(signed)!=1:raise RuntimeError("Signed original altered or duplicated")
+              status,raw=send(route,xml)
+              try:d=json.loads(raw)
+              except Exception:d={"unparsed_response_length":len(raw)}
+              item={"name":name,"http":status,"detail":str(d.get("detail",d.get("error","")))[:120],"token_returned":bool(d.get("reconciliation_token"))}
+              summary.append(item)
+              print("RESULT",json.dumps(item,ensure_ascii=False),flush=True)
+              if status==429:break
+              token=d.get("reconciliation_token")
+              if token:
+                  print("RECONCILIATION TOKEN RETURNED, attempting authorized CTF commit",flush=True)
+                  c,reply=send("/api/imports/commit",xml,{"X-Meridian-Reconciliation":token})
+                  try:obj=json.loads(reply)
+                  except Exception:obj={}
+                  print("COMMIT STATUS",c,"RECEIPT",obj.get("receipt_id","none"),flush=True)
+                  receipt=obj.get("receipt_id")
+                  if receipt:
+                      r,receipt_body=send("/api/receipts/"+urllib.parse.quote(str(receipt),safe=""))
+                      print("RECEIPT HTTP",r)
+                      print("RECEIPT CONTENT",receipt_body.decode("utf8","replace")[:2000])
+                  break
+          print("FINAL SUMMARY",json.dumps(summary,ensure_ascii=False),flush=True)
+          PY
