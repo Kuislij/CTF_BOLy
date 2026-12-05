@@ -1,0 +1,36 @@
+{
+  "experiment": "E-ALT-005",
+  "status": "OFFLINE_REVIEW_HISTORIC_TARGET_TRACES",
+  "utc": "2026-12-05T10:39:56.521052+00:00",
+  "requests_sent": 0,
+  "flag_found": false,
+  "total_payloads": 38,
+  "total_valid_matching_digests": 38,
+  "total_active_release": 38,
+  "total_historic_422_auth_missing": 38,
+  "all_38_match": true,
+  "stages": [
+    {
+      "stage": "meridian_stage3_dump.zip",
+      "payloads": 21,
+      "valid_matching_digests": 21,
+      "active_release": 21,
+      "historic_422_auth_missing": 21,
+      "signed_and_active_same": 0
+    },
+    {
+      "stage": "meridian_stage4_dump.zip",
+      "payloads": 17,
+      "valid_matching_digests": 17,
+      "active_release": 17,
+      "historic_422_auth_missing": 17,
+      "signed_and_active_same": 0
+    }
+  ],
+  "limitations": [
+    "Digest comparison checks the SHA256 of referenced XML element, not the RSA SignatureValue",
+    "Historic HTTP responses were obtained on previous target runs, not on this offline run",
+    "The error does not identify location or format of historic authorization reference"
+  ],
+  "raw_payloads_published": false
+}
