@@ -87,3 +87,9 @@
 - **A:** issuer signature + foreign KeyInfo -> `422 Historic authorization reference missing`.
 - **B:** self-signed + same foreign KeyInfo -> `422 Signature verification failed`.
 - **Conclusion:** server does not trust foreign KeyInfo as signing authority, despite the locally valid self-signature. No token, flag, or receipt. See `results/alt09_target.json`, Issue #14.
+
+
+## E-ALT-011, 012, 013 — completed
+- **E-ALT-011 / CONFIRMED_NEGATIVE / live 2026-12-05 11:17 UTC** — GET published XML 200; POST unchanged original `reconcile` 422 missing historic auth; POST locally valid self-signed RSA2048 `KeyInfo` XML 422 signature verification failed. Max 3 requests; no commit. Run 47513650617 job 145654300511; `results/alt11_keyinfo_target.json`. Signed reference digest preserved. No token.
+- **E-ALT-012 / CONFIRMED_NEGATIVE / live 2026-12-05 11:18 UTC** — GET original 200; POST preview with literal `{{7*7}}` Narrative 200, returned identical seven-character literal, not computed 49. Run 47513794351 job 145654736127; `results/alt12_ssti_safe_target.json`. No reconcile/commit.
+- **E-ALT-013 / OFFLINE_REVIEW ONLY** — audited response `headers` in original `meridian_dump.zip` manifest (59 entries) and `meridian_probe_dump.zip` trace (four 422 reconcile requests). No authorization Link/custom headers. A planned live probe was blocked before code publication, hence no network request. Issue #18.
