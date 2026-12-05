@@ -58,3 +58,14 @@ Confirmed by reprocessing raw historical XML/trace archives that **all 38** Stag
 A useful new test must start from a **concrete archived authorization artifact**, an official schema/hint, or a new target response with a specific reference. Main branch's ongoing API inventory (Stage 22) is already working on route discovery; do not duplicate it. The offline evidence does not justify another blind XML or URL matrix.
 
 See `meridian_alt05_digest_audit.py` / `results/alt05_digest_audit.json` / Issue #5.
+
+
+## После E-ALT-005 — приоритеты
+
+- **E-ALT-005 закрыт как OFFLINE_REVIEW:** в трёх ранее полученных архивах не осталось подтверждённого нового адреса источника historical authorization; не повторять тот же набор архивов как новую разведку.
+- **Не использовать RCPT-local:** это mock-заглушка, а не подтверждённый receipt ID.
+- **Не пересекаться со Stage 22 основной ветки:** она уже выполняет GET/OPTIONS по недостигнутым публичным маршрутам; наша ветка не должна создавать дополнительную волну проб.
+- **Следующий реально оправданный сетевой шаг** возможен только при появлении новой документированной ссылки/идентификатора исторической авторизации, нового оригинального документа или другой чёткой первичной улике. Тогда следует проверять **одну** дифференциальную гипотезу, а не 40 угадываемых XML-тегов/URL.
+- **Никакой флаг не подтверждён.** ALT-005 не обращался к серверу и не вызывал `commit`.
+
+Issue #6, `meridian_alt05_trace_audit.py`, `results/alt05_sanitized.json`.
