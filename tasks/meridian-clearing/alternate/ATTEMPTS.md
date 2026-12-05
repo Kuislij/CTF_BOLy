@@ -61,3 +61,12 @@
 - **Safe reference only:** `file:///app/requirements.txt`, whose text was already disclosed in prior authorized XXE controls; no app.py, secrets or flag paths requested.
 - **Actual:** GET 200, 1607 bytes; POST 422 `PEReferences forbidden in internal subset, line 7, column 4 (<string>, line 7)`; `narrative_length=0`, `known_requirements_reflected=false`.
 - **Conclusion:** server rejects this nested PE technique. Do not retry the same mutation or infer the server's precise library version. No token, receipt, authorization or flag. Sanitized metadata in `results/alt06_target.json`.
+
+
+## E-ALT-007 — harmless external-DTD canary (CONFIRMED_NEGATIVE)
+
+- **Hypothesis:** an attacker-controlled remote DTD may be loadable despite historical resolver log saying outbound fetch disabled. Such support would materially change ALT-004 possibilities.
+- **Source:** fixed public DTD `alt07_canary.dtd`, containing only an innocuous literal text entity; pinned to commit `d3cc2ec9ddfb33513253b170001e3abf0b406cdb`. Preflight GET from GitHub runner succeeded.
+- **Command:** one-shot GitHub Actions `.github/workflows/meridian-alt07-once.yml`, workflow run 47512713737. Script `meridian_alt07_canary.py`, fresh original GET + one modified preview POST.
+- **Real response:** source GET 200, preview POST 422 `Entity 'alt07' not defined`; no canary in narrative.
+- **Status:** negative for this public HTTPS DTD. No proof all network schemes are blocked; no token or flag. Sanitized metadata in `results/alt07_target.json`.
