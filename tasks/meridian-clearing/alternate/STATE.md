@@ -62,3 +62,10 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 ## E-ALT-009 — public-key substitution ruled out (2026-12-05)
 
 **CONFIRMED_NEGATIVE:** live three-request KeyInfo trust-boundary differential in GitHub Actions run 47513387257. Original issuer signature plus arbitrary foreign `ds:KeyInfo/ds:RSAKeyValue` still reaches `422 Historic authorization reference missing`. Replacing SignatureValue with a locally cryptographically valid signature generated under that same foreign key changes the outcome to `422 Signature verification failed`. Signed node digest and SignedInfo are unchanged. Therefore this XMLDSig verifier uses the configured issuer trust key, not arbitrary supplied KeyInfo. No history reference or flag. Issue #14, `results/alt09_target.json`.
+
+
+## Current ALT branch summary — 2026-12-05
+- **E-ALT-011 (LIVE):** unchanged signed XML returns 422 `Historic authorization reference missing`; locally verified RSA2048 self-signed `ds:KeyInfo/RSAKeyValue` returns 422 `Signature verification failed`. No issuer-key substitution, no flag. GitHub Actions run 47513650617. See `results/alt11_keyinfo_target.json`.
+- **E-ALT-012 (LIVE):** harmless literal `{{7*7}}` in unsigned Narrative returned unchanged in preview HTTP 200; no Jinja SSTI evaluation. Run 47513794351; `results/alt12_ssti_safe_target.json`.
+- **E-ALT-013 (OFFLINE ONLY):** raw historical `meridian_probe_dump.zip/trace.json` includes 4 reconcile 422 responses whose headers contain only `Server, Date, Connection, Content-Type, Content-Length`. Initial recon manifest includes no custom Link/authorization headers in public 200 responses. The attempted live-header script was blocked and was **not run**.
+No validated flag, reconciliation token or historic authorization reference. Main branch independently reproduced pinned signing key and is investigating grounded historical-reference IDs; do not duplicate.
