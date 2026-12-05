@@ -1,0 +1,49 @@
+{
+  "stage": 30,
+  "scope": "Offline reanalysis only; no flag search or new remote requests",
+  "date": "2026-12-05",
+  "early_archive_traces": {
+    "archives": 13,
+    "recorded_http_requests": 185,
+    "reconcile_requests": 83,
+    "reconcile_422": 83
+  },
+  "stages_13_to_20": {
+    "reconcile_requests": 120,
+    "reconcile_422": 120,
+    "details": {
+      "Historic authorization reference missing": 72,
+      "Batch routing mismatch": 20,
+      "Signature verification failed": 14,
+      "Incomplete active instruction": 9,
+      "Reference digest mismatch": 3,
+      "Signature reference is ambiguous": 2
+    }
+  },
+  "total_observed_reconcile": 203,
+  "unique_payload_warning": "Archive control cases may overlap later runs; 203 counts requests, not independent XML variants.",
+  "route_discovery": {
+    "stage21_requests": 11,
+    "stage21_http429": true,
+    "stage22_requests": 48,
+    "stage22_http404": 45,
+    "stage22_http200": 3,
+    "stage22_known_options200": 3,
+    "stage22_special_receipt_json404": true,
+    "katana_found_urls": 6,
+    "novel_confirmed_urls": 0
+  },
+  "xml_c14n_signed_digest": {
+    "declared_matches_computed": true,
+    "digest_sha256_base64": "yx5cba6hpweVUq2T0JnHBPW8RB7c5B8EoL65fz352AQ=",
+    "rsa_verified": false
+  },
+  "local_synthetic_rsa_model": {
+    "tests": 28,
+    "legacy_vs_strict_differences": 13,
+    "network_requests": 0,
+    "interpretation": "Demonstrates a possible XML Signature Wrapping trust-boundary issue, not verified remote behavior."
+  },
+  "conclusion": "Missing historical authorization is a distinct unresolved requirement even for server's original signed XML; no actual historic authorization schema or lookup source recovered.",
+  "evidence_report": "notes/STAGE30_OFFLINE_ANALYSIS.md"
+}
