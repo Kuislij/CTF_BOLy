@@ -1,0 +1,35 @@
+{
+  "stage": 13,
+  "utc": "2026-12-05T09:25:02.915273+00:00",
+  "hypothesis": "Does changing package / active batch affect historic authorization validation?",
+  "source": "User-provided Stage 13 JSON; no raw XML, cookie or token",
+  "results": [
+    {
+      "name": "original_control",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "name": "unknown_header_package",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "name": "empty_header_package",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "name": "missing_header_package",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "name": "unsigned_active_batch_mismatch",
+      "status": 422,
+      "detail": "Batch routing mismatch"
+    }
+  ],
+  "token_returned": false,
+  "flag_found": false
+}
