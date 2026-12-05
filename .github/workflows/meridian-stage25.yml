@@ -1,0 +1,16 @@
+name: Meridian CTF Stage25 (bounded diagnostics)
+on:
+  push:
+    paths:
+      - 'tasks/meridian-clearing/scripts/stage25_runner.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage25:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlled CTF validation probes (no commit)
+        run: python3 tasks/meridian-clearing/scripts/stage25_runner.py
