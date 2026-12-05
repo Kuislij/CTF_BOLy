@@ -73,3 +73,9 @@ Stage 18 подтвердил, что `Historic authorization reference missing`
 Зато обнаружено, что ранее сохранённые **исходные** подписанные XML из Stage 8 и 10 полностью совпадают за исключением `SignatureValue`; различаются подписи при одинаковом `SignedInfo`. Это может быть смена ключа/контекста сервера и требует проверки, а не утверждения.
 
 Новый [Stage 19](scripts/stage19_signature_lifecycle.py) делает 24 последовательных запроса: 10 GET исходного XML, 10 `reconcile` этого неизменённого XML, четыре служебных GET. `--baseline-zip <архив Stage 8>` добавляет сравнение и один `reconcile` старого неизменённого оригинала. Отчёт `meridian_stage19_summary.json`. Серверные результаты **ещё не получены**. Если свежая и старая подписи дают разные ошибки при одинаковом подписанном документе, исследовать контекст ключа/issuer; иначе вернуться к поиску документированного исторического authorisation reference. Без `commit`.
+
+## После Stage 19 — проверить три подписные эпохи (Stage 20)
+
+В Stage 8 и Stage 10 реальные HTTP-дампы содержат разные `SignatureValue` при совпадении `SignedInfo` и `INST-071-A`. Stage 19 показал третью подпись, стабильную на десяти свежих запросах. Старая из Stage 8 сейчас даёт `Signature verification failed`, тогда как свежая доходит до `Historic authorization reference missing`. Ротация ключа возможна, но не доказана.
+
+**Stage 20:** `py scripts/stage20_signature_epochs.py 89.108.127.99 8097 --stage8 "meridian_stage8_real_dump(1).zip" --stage10 meridian_stage10_dump.zip`. Три эпохи × пять контекстов (original v3.1/v2.4, archive with unchanged active operation, archive with release active in v3.1/v2.4) плюс контрольный preview и GET. Нужен вывод `meridian_stage20_summary.json`, без передачи сырых подписей или токенов. Если старые подписи не принимаются даже по профилю 2.4, **прекратить проверку архивных подписей и сосредоточиться на отдельно зарегистрированной исторической авторизации**. Не вызывать `commit`.
