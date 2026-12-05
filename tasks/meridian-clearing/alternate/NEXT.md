@@ -49,3 +49,12 @@ Nine local parser checks distinguish direct XXE, internal-subset entity restrict
 The previous target `app.py` line-49 error is evidence of XML parser interpreting source as markup, not evidence that a CDATA wrapper would work there.
 
 See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
+
+
+## E-ALT-005 (2026-12-05) — OFFLINE_REVIEW complete
+
+Confirmed by reprocessing raw historical XML/trace archives that **all 38** Stage 3/4 active `release` / archived-signed variants retained the correct exclusive-C14N SHA256 digest, while each previously returned `Historic authorization reference missing`. Do not retry those wrapping layouts or claim a digest bypass: RSA validity and archival authorization are separate.
+
+A useful new test must start from a **concrete archived authorization artifact**, an official schema/hint, or a new target response with a specific reference. Main branch's ongoing API inventory (Stage 22) is already working on route discovery; do not duplicate it. The offline evidence does not justify another blind XML or URL matrix.
+
+See `meridian_alt05_digest_audit.py` / `results/alt05_digest_audit.json` / Issue #5.
