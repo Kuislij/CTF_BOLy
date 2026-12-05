@@ -151,3 +151,12 @@ Source GitHub Actions run 47513387257/job 145653480581 (2026-12-05). GET publish
 | ALT-013 | Historical GET/POST response header sets in archived `manifest.json` / `trace.json` have no custom authorization `Link` or `X-*` metadata; four `reconcile` 422 have standard five headers only | No live probe for this check; historical subset only |
 
 Sources: GitHub Actions runs 47513650617 and 47513794351; local raw archival handoff ZIP, `results/alt11_keyinfo_target.json`, `results/alt12_ssti_safe_target.json`. No raw signed documents or secrets published.
+
+
+## E-ALT-014 and E-ALT-015 — live negative controls
+| ID | Exact evidence | What it does not prove |
+|---|---|---|
+| ALT14 | `POST /api/imports/commit` invalid XML with missing proof and with bogus nonempty proof both HTTP 422 `Reconciliation proof expired or invalid`, GitHub Actions run 47514700866 | Does not reveal token generation; no valid XML sent and no legitimate commit was attempted |
+| ALT15 | `POST /api/imports/preview` with `SYSTEM "http://127.0.0.1:8097/api/status"` → 422 network-related XML parser rejection, no reflected public JSON, run 47514892555 | Does not establish broader network egress policy or unrelated internal service behavior |
+
+Sanitized JSON in `results/alt14_proof_gate_target.json` and `results/alt15_loopback_xxe_target.json`; no credentials, signed XML, raw sensitive output or flags in public repo.
