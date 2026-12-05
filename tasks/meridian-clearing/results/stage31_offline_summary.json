@@ -1,0 +1,24 @@
+{
+  "stage": 31,
+  "scope": "offline only",
+  "utc": "2026-12-05",
+  "source": "meridian_stage13_fixture.xml",
+  "case_count": 29,
+  "groups": {
+    "control": 2,
+    "historic_ref": 14,
+    "keyinfo": 5,
+    "selector": 8
+  },
+  "checks": {
+    "python_compiles": true,
+    "xml_parse_valid": 29,
+    "signed_instruction_unchanged": 29,
+    "exclusive_c14n_digest_matches_declared": 29,
+    "self_signed_rsa_cryptographic_check": true,
+    "network_mock_429_resume": "PASS (first run 4 recorded, second resumed completed 29 successful cases; 1 historical rate-limit row)"
+  },
+  "remote_tests": 0,
+  "flag_found": false,
+  "note": "Synthetic RSA keys and XML do not establish issuer trust. No remote Stage31 results yet."
+}
