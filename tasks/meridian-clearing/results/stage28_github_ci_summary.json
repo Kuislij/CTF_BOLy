@@ -1,0 +1,44 @@
+{
+  "stage": 28,
+  "workflow_run": 47513877975,
+  "requests": 6,
+  "source": "Live GitHub Actions reproduction of site's documented GET/preview/reconcile client workflow",
+  "cookie_names_seen": [],
+  "results": [
+    {
+      "name": "homepage",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "name": "batch_registry",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "name": "fresh_xml",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "name": "browser_preview",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "name": "browser_reconcile",
+      "method": "POST",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    },
+    {
+      "name": "api_reconcile_same_session",
+      "method": "POST",
+      "status": 422,
+      "detail": "Historic authorization reference missing"
+    }
+  ],
+  "flag_found": false,
+  "token_found": false,
+  "conclusion": "The missing historic authorization is not addressed by normal page GET, cookie/session initialization or standard browser request headers."
+}
