@@ -239,9 +239,28 @@ def main():
         if info['token_returned']:
             print('Reconciliation token returned; stopping WITHOUT commit.')
             break
+    # Aggregate results by response and test group for fast team triage.
+    response_counts = {}
+    group_counts = {}
+    unusual_cases = []
+    expected = {'Historic authorization reference missing', 'Batch routing mismatch'}
+    for item in report['results']:
+        outcome = str(item['status']) + ': ' + (item.get('detail') or item.get('error', ''))
+        response_counts[outcome] = response_counts.get(outcome, 0) + 1
+        group_counts.setdefault(item['group'], {})
+        grp = group_counts[item['group']]
+        grp[outcome] = grp.get(outcome, 0) + 1
+        if item.get('detail') not in expected or item['status'] not in (200, 422):
+            unusual_cases.append(item['name'])
+    report['analysis'] = {
+        'response_counts': response_counts,
+        'group_counts': group_counts,
+        'distinctive_cases': unusual_cases,
+    }
     a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n',
                         encoding='utf-8')
     print('Saved:', a.output.resolve())
+    print('Distinctive error cases:', report['analysis']['distinctive_cases'])
     return 0
 
 
