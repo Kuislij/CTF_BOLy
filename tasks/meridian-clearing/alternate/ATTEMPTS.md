@@ -41,3 +41,14 @@
 - **Actual:** Stage 3 = 21/21 matching digest, active account/operation `ESCROW-AUDIT-71/release`, separate signed node, and historic 422 error; Stage 4 = 17/17 same. All 38/38 checks pass. Zero new target requests.
 - **Status:** independent offline corroboration using historical real server traces. Neither new token nor flag. Does not verify RSA or prove authorization.
 - **Saved:** helper `meridian_alt05_digest_audit.py`, sanitized `results/alt05_digest_audit.json`; source ZIP remains private. Issue #5.
+
+
+## E-ALT-005 — OFFLINE_REVIEW (2026-12-05)
+
+**Гипотеза:** в прежних исходных HTTP-архивах мог остаться неучтённый публичный API или источник `Historic authorization reference`, скрытый за разрозненными отчётами.
+
+**Метод:** рекурсивно извлечены манифест разведки и реальный `trace.json` из ZIP `meridian_ctf_handoff(1).zip`, `meridian_stage10_dump.zip`, `meridian_stage12_dump.zip`. Сбор кодов ответа, названий маршрутов, методов и диагностических ошибок. Mock-архивы исключены. Исполнение **только локально**, 0 HTTP-запросов.
+
+**Результат:** 10 реальных trace, 13 путей с HTTP-статусами, 64 `reconcile` 422, 47 `preview` 200 в этом наборе. Все доступные 200 API — уже документированные. Реальных receipt IDs и дополнительных authorization routes не получено; `RCPT-local` — фиктивный id в mock, не реальная квитанция.
+
+**Статус:** CONFIRMED по старым архивам, но только OFFLINE_REVIEW, без новой эксплуатации. Код `meridian_alt05_trace_audit.py`, результат `results/alt05_sanitized.json`. Избегать утверждения, будто это вся история запросов или текущий серверный статус.
