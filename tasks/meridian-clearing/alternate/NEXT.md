@@ -74,3 +74,10 @@ Issue #6, `meridian_alt05_trace_audit.py`, `results/alt05_sanitized.json`.
 ## E-ALT-006 — remote COMPLETE (negative)
 
 The target accepts a normal fresh public signed XML GET, but rejects the nested-PE `preview` variant with `PEReferences forbidden in internal subset`. No further trial of this same technique. Unlike local container, GitHub Actions can reach CTF host; prefer it for a *few bounded, evidence-derived* future checks rather than asking the participant to run many scripts, and keep public logs/commits secret-free. Current historic-authorization reference source is still unknown.
+
+
+## E-ALT-007 — complete negative
+
+Harmless public HTTPS DTD did not resolve on the Meridian XML parser. Do not retry the same remote DTD or escalate to broad external URL guessing absent concrete support. An internally controlled external DTD is still **not** known on the target, so the ALT-004 external-DTD CDATA approach is not a demonstrated exploit.
+
+Main Stage 25 is concurrently testing historical-reference values; avoid overlapping it. Continue only with an independent, evidence-driven unknown reference source or novel parser semantics.
