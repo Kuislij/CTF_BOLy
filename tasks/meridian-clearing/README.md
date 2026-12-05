@@ -44,3 +44,11 @@ py scripts/stage12_keyinfo.py 89.108.127.99 8097
 ## Stage 13 — новая проверка (пока только локально)
 
 Добавлен [`scripts/stage13_record_binding.py`](scripts/stage13_record_binding.py): контрольный `reconcile` исходного XML и четыре варианта привязки `Header/Package` либо активного `Instruction/Batch` к записи. Это проверяет, выполняется ли поиск исторической авторизации до сверки идентификаторов пакета. Варианты построены локально по свежему XML из Stage 12; дайджест подписанного узла для всех пяти вариантов совпал с опубликованным SHA-256. **Результаты удалённого сервера отсутствуют:** скрипт ещё не запускался на Meridian. Запросов `commit` нет; итог пишется только в санитизированный JSON.
+
+## Stage 13 — проверено 5 декабря 2026
+
+Реальный сервер дал новую диагностическую ветку: контроль и три изменения `Header/Package` → `422 Historic authorization reference missing`, но изменение активного `Instruction/Batch` на `CLR-2610-999` → `422 Batch routing mismatch`. Санитизированный дамп: [results/stage13_summary.json](results/stage13_summary.json).
+
+## Stage 14 — подготовлено, удалённый результат ожидается
+
+[Stage 14: Batch vs Package](scripts/stage14_batch_binding.py) сравнивает оригинал и шесть комбинаций активного `Batch` и заголовочного `Package`; подписанная `INST-071-A` сохранена. Запуск: `py scripts/stage14_batch_binding.py 89.108.127.99 8097`. Пишет только `meridian_stage14_summary.json`, без `commit` и сохранения секретов. Локальная генерация всех семи XML проверена; сервера Stage 14 ещё не касались.
