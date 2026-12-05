@@ -31,3 +31,10 @@ py meridian_alt03_paths.py
 \`\`\`
 
 Upload \`meridian_alt03_dump.zip\` privately into this chat. **No live result yet.**
+
+
+## E-ALT-003 — CONFIRMED_NEGATIVE (live 2026-12-05)
+
+Seven real GETs: ordinary encoded filename letter `%6d` resolves, but `%2e`, `%2e%2e` and `%2f` segment checks produce generic 404. No verified path-segment normalization foothold, so the script never tested a parent-path or `app.py`. Do not repeat these requests or brute-force more path encodings without new evidence.
+
+**Next evidence requirement:** a real historical authorization record, official specification/organizer hint, or genuinely novel observed protocol artifact. The current alternatives (frontend JavaScript/sourcemaps and these URL aliases) provide no new archive/authorization information. Also no known valid receipt or reconciliation token. Related Issue #3 and `results/alt03_sanitized.json`.
