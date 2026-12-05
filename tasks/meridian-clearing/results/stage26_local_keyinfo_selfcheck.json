@@ -1,0 +1,38 @@
+{
+  "stage": 26,
+  "scope": "offline-only",
+  "date": "2026-12-05",
+  "hypothesis": "Can a self-supplied ds:KeyInfo RSAKeyValue be used to verify an XMLDSig signature?",
+  "locally_generated_ephemeral_rsa_key_bits": 2048,
+  "verification_scheme": "RSA PKCS#1 v1.5 / SHA-256, canonical XML 1.0 exclusive c14n",
+  "cases": [
+    {
+      "name": "same_signed_content",
+      "local_reference_digest_verified": true,
+      "local_SignedInfo_signature_verified": true,
+      "remote_verified": false
+    },
+    {
+      "name": "add_historic_id",
+      "local_reference_digest_verified": true,
+      "local_SignedInfo_signature_verified": true,
+      "remote_verified": false
+    },
+    {
+      "name": "add_historic_batch",
+      "local_reference_digest_verified": true,
+      "local_SignedInfo_signature_verified": true,
+      "remote_verified": false
+    },
+    {
+      "name": "add_historic_escrow",
+      "local_reference_digest_verified": true,
+      "local_SignedInfo_signature_verified": true,
+      "remote_verified": false
+    }
+  ],
+  "live_result": "Not tested. Attempted GitHub Actions live test blocked before execution.",
+  "no_server_token": true,
+  "no_flag": true,
+  "no_secrets_uploaded": true
+}
