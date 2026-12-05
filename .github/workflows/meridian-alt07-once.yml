@@ -1,0 +1,28 @@
+name: Meridian ALT-007 one-shot external DTD safe canary
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt07-once.yml
+permissions:
+  contents: read
+jobs:
+  harmless-canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm canary is public and run two-request CTF check
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          p='https://raw.githubusercontent.com/Kuislij/CTF_BOLy/d3cc2ec9ddfb33513253b170001e3abf0b406cdb/tasks/meridian-clearing/alternate/alt07_canary.dtd'
+          try:
+            s=urllib.request.urlopen(p,timeout=10).read()
+            print('Public DTD canary reachable:',b'ALT07_CANARY_PUBLIC_STATIC_ONLY_20261205' in s)
+          except Exception as e:
+            print('Public DTD preflight failed:',type(e).__name__)
+          PY
+          python3 tasks/meridian-clearing/alternate/meridian_alt07_canary.py
