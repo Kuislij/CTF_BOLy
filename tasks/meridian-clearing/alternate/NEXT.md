@@ -95,3 +95,8 @@ Current independently tested dead ends: client JS/sourcemap, a limited encoded d
 Randomly provided ds:KeyInfo RSAKeyValue is not trusted by Meridian: original issuer signature survives, but a mathematically correct self-signature under the foreign key is rejected. This eliminates KeyInfo key substitution as an alternative to the still-missing historical authorization reference. Do not retry with arbitrary keys or broaden malformed RSA signatures without new server evidence.
 
 **Critical remaining gap:** actual source/format of historic authorization. Known public docs/JS/API inventory, DTD variants, receipt lookups and 13 new Stage25 ref values have not supplied it. Do not fabricate a flag or claim progress merely from repeated 422.
+
+
+## 2026-12-05 decision after ALT-011–013
+Issuer-key substitution via document-supplied X509/RSAKeyValue has been rejected live (ALT-011 and main Stage26). Standard in-page client flow (main Stage28), arithmetic template evaluation in Narrative (ALT-012), and response-header source discovery (ALT-013) provide no new historic authorization reference. No valid `reconciliation_token` or real receipt ID is known.
+**Avoid retrying** KeyInfo variants, Jinja arithmetic, response headers, blind XXE file names, or URL encodings. Main Stage29 is already running a small grounded historic-ref ID comparison; do not overlap it. A useful next test requires a novel documented authorization artifact/schema or substantive response differing from `Historic authorization reference missing`. Explicitly distinguish this blocker from a demonstrated inability to obtain the flag. Any further live access should remain bounded and documented.
