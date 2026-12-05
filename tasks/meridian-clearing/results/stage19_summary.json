@@ -1,0 +1,23 @@
+{
+  "stage": 19,
+  "utc": "2026-12-05T10:02:06.346337+00:00",
+  "hypothesis": "Old and current SignatureValue differ, while signed content matches",
+  "source": "User-provided Stage 19 summary; fingerprints truncated, no raw XML or tokens",
+  "current_signature_sha256_prefix": "f4c490cd67092ed32312",
+  "samples": 10,
+  "distinct_fresh_signature_values": 1,
+  "distinct_fresh_signed_infos": 1,
+  "current_results": {
+    "422 Historic authorization reference missing": 10
+  },
+  "old_from_stage8": {
+    "signature_sha256_prefix": "76ae3f66f93161d545d7",
+    "same_signed_info": true,
+    "same_unsigned_document": true,
+    "reconcile_status": 422,
+    "detail": "Signature verification failed"
+  },
+  "implication": "Old signature no longer verifies, but available evidence does not establish key rotation as a fact; it could also be an invalid historic signature. Current signature verifies far enough to reach missing historic authorization check.",
+  "reconciliation_token_found": false,
+  "flag_found": false
+}
