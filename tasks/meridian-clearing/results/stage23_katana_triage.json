@@ -1,0 +1,30 @@
+{
+  "stage": 23,
+  "source": "Six URLs supplied by user from Katana, compared against previously documented route inventory",
+  "target": "89.108.127.99:8097",
+  "crawler_paths": [
+    "/",
+    "/static/style.css",
+    "/static/app.js",
+    "/api/batches",
+    "/api/imports/preview",
+    "/api/receipts/"
+  ],
+  "known_page_api": [
+    "/",
+    "/static/app.js",
+    "/api/batches",
+    "/api/imports/preview"
+  ],
+  "static_asset": [
+    "/static/style.css"
+  ],
+  "known_dynamic_prefix": [
+    "/api/receipts/"
+  ],
+  "new_verified_endpoints": [],
+  "novel_candidate_count": 0,
+  "interpretation": "Katana found only URLs already inferable from index.html, app.js, and historical known routes. /api/receipts/ is an API path prefix, not a confirmed valid receipt. Crawl cannot rule out unlinked backend endpoints; Stage 22 did not find any among 48 candidate probes.",
+  "next_step": "Stop generic endpoint guessing and request evidence from original CTF prompt / underlying authorization mechanism; inspect actual client workflow and detailed migration notes; develop tests only against grounded hypotheses.",
+  "network_requests_in_analysis": 0
+}
