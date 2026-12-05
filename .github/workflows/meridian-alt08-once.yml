@@ -1,0 +1,19 @@
+name: Meridian ALT-008 settled-batch receipts (encrypted)
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt08-once.yml
+permissions:
+  contents: read
+jobs:
+  known-settled-batches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Three read-only receipt requests, encrypt any positive bodies
+        shell: bash
+        run: |
+          python3 tasks/meridian-clearing/alternate/meridian_alt08_receipts.py

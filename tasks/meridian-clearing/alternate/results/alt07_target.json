@@ -1,0 +1,23 @@
+{
+  "experiment": "E-ALT-007",
+  "source": "GitHub Actions run 47512713737 / job 145651394674 on 2026-12-05",
+  "status": "CONFIRMED_NEGATIVE",
+  "external_dtd_url": "https://raw.githubusercontent.com/Kuislij/CTF_BOLy/d3cc2ec9ddfb33513253b170001e3abf0b406cdb/tasks/meridian-clearing/alternate/alt07_canary.dtd",
+  "public_dtd_preflight_ok": true,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/documents/CLR-2610-071.xml",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/imports/preview",
+      "status": 422,
+      "detail": "Entity 'alt07' not defined, line 3, column 1461 (<string>, line 3)",
+      "canary_found": false
+    }
+  ],
+  "notes": "This tests one public HTTPS external DTD URL only. It does not prove all outbound DTD retrieval is forbidden.",
+  "flag_found": false
+}

@@ -1,0 +1,21 @@
+{
+  "experiment": "E-ALT-008-DOUBLE-DECODE",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47512885100 job 145651938423",
+  "target_requests": 2,
+  "probes": [
+    {
+      "path": "/api/documents/compatibility/manifest.json",
+      "http": 200,
+      "bytes": 305,
+      "sha256": "550ea68f4ea205ca06a338b32061c6c10ab8decdded385f39885befd7167950c"
+    },
+    {
+      "path": "/api/documents/compatibility/%256danifest.json",
+      "http": 404,
+      "bytes": 207,
+      "sha256": "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80"
+    }
+  ],
+  "notes": "One-pass %6d aliases were known from ALT003; this tested double-encoded %256d. Conditional deeper reads were correctly skipped. No flag."
+}

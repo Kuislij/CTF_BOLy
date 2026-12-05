@@ -1,0 +1,23 @@
+{
+  "experiment": "E-ALT-009",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47513085908 job 145652560610",
+  "target_requests": 2,
+  "probes": [
+    {
+      "method": "GET",
+      "path": "/api/documents/CLR-2610-071.xml",
+      "http": 200,
+      "bytes": 1607
+    },
+    {
+      "method": "POST",
+      "path": "/api/imports/preview",
+      "source_entity": "file:///app/README.md",
+      "http": 200,
+      "narrative_bytes": 0,
+      "detail_bytes": 0
+    }
+  ],
+  "conclusion": "Application README not reflected; empty narrative not evidence of file absence. No flag."
+}

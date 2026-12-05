@@ -1,0 +1,30 @@
+name: Meridian ALT010 Werkzeug debug exposure
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt10.yml
+permissions:
+  contents: read
+jobs:
+  debug-exposure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Single read-only GET to framework debugger console path
+        run: |
+          python3 - <<'PY'
+          import hashlib,urllib.request,urllib.error
+          url='http://89.108.127.99:8097/console'
+          req=urllib.request.Request(url,method='GET',headers={'User-Agent':'Meridian-CTF-ALT010/1.0'})
+          try:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req,timeout=12) as res:
+              status=res.status; body=res.read(100000)
+          except urllib.error.HTTPError as ex:
+            status=ex.code; body=ex.read(100000)
+          print('ALT010 HTTP status:',status)
+          print('ALT010 body bytes:',len(body))
+          print('ALT010 SHA256:',hashlib.sha256(body).hexdigest())
+          print('ALT010 Werkzeug debugger markers:',b'__debugger__' in body or b'Werkzeug Debugger' in body)
+          PY

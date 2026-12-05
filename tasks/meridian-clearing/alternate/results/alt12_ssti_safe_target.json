@@ -1,0 +1,26 @@
+{
+  "experiment": "E-ALT-012",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47513794351 job 145654736127",
+  "date": "2026-12-05",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/documents/CLR-2610-071.xml",
+      "status": 200,
+      "bytes": 1607
+    },
+    {
+      "method": "POST",
+      "path": "/api/imports/preview",
+      "status": 200,
+      "ok": true,
+      "reported_narrative": "{{7*7}}",
+      "arithmetic_rendered": false
+    }
+  ],
+  "no_ssti_evaluation_in_this_context": true,
+  "no_signed_instruction_change": true,
+  "no_commit": true,
+  "flag_found": false
+}

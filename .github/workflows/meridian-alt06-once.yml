@@ -1,0 +1,25 @@
+name: Meridian ALT-006 one-shot safe diagnostic
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt06-once.yml
+permissions:
+  contents: read
+jobs:
+  preview-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact two-request CTF diagnostic
+        shell: bash
+        run: |
+          python3 tasks/meridian-clearing/alternate/meridian_alt06_pe_version_probe.py --output /tmp/meridian_alt06_dump.zip
+          python3 - <<'PY'
+          import json, zipfile
+          with zipfile.ZipFile('/tmp/meridian_alt06_dump.zip') as z:
+              r=json.loads(z.read('summary.json'))
+          print(json.dumps({"experiment":r["experiment"],"results":r["results"]},indent=2))
+          PY

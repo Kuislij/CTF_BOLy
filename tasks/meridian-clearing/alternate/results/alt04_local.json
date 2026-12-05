@@ -1,0 +1,82 @@
+{
+  "experiment": "E-ALT-004",
+  "status": "LOCAL_TEST_ONLY",
+  "timestamp_utc": "2026-12-05T10:28:53.596456+00:00",
+  "lxml_version": "6.1.1.0",
+  "libxml2_version": "2.14.6",
+  "target_requests": 0,
+  "fixture": "Temporary synthetic local files only",
+  "tests": [
+    {
+      "test": "direct_plain",
+      "actual_parse_result": "parsed",
+      "as_expected": true,
+      "local_fixture_text_observed": true
+    },
+    {
+      "test": "direct_python_angle",
+      "actual_parse_result": "rejected",
+      "as_expected": true,
+      "errors": [
+        "StartTag: invalid element name"
+      ]
+    },
+    {
+      "test": "direct_python_angle_amp",
+      "actual_parse_result": "rejected",
+      "as_expected": true,
+      "errors": [
+        "StartTag: invalid element name",
+        "xmlParseEntityRef: no name"
+      ]
+    },
+    {
+      "test": "cdata_internal_subset",
+      "actual_parse_result": "rejected",
+      "as_expected": true,
+      "errors": [
+        "PEReferences forbidden in internal subset",
+        "Entity 'combined' not defined"
+      ]
+    },
+    {
+      "test": "cdata_external_angle",
+      "actual_parse_result": "parsed",
+      "as_expected": true,
+      "local_fixture_text_observed": true
+    },
+    {
+      "test": "cdata_external_angle_amp",
+      "actual_parse_result": "rejected",
+      "as_expected": true,
+      "errors": [
+        "EntityValue: '&' forbidden except for entities references",
+        "Entity 'build' not defined",
+        "Entity 'combined' not defined"
+      ]
+    },
+    {
+      "test": "data_url_dtd",
+      "actual_parse_result": "rejected",
+      "as_expected": true,
+      "errors": [
+        "failed to load data:text/plain URL",
+        "Entity 'value' not defined"
+      ]
+    },
+    {
+      "test": "xinclude_parse_only",
+      "actual_parse_result": "unexpanded",
+      "as_expected": true
+    },
+    {
+      "test": "xinclude_explicit_api",
+      "actual_parse_result": "expanded",
+      "as_expected": true,
+      "local_fixture_text_observed": true
+    }
+  ],
+  "all_tests_as_expected": true,
+  "interpretation": "Local controlled external DTD can wrap < as CDATA when fixture lacks raw &, but no such attacker-controlled DTD is established on Meridian. Internal subset PE joining is rejected; data: DTD unsupported here. XInclude requires explicit processing. This is not a remote source disclosure.",
+  "flag_found": false
+}

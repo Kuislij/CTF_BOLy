@@ -1,0 +1,27 @@
+{
+  "experiment": "E-ALT-015",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47514892555 job 145658123723",
+  "date": "2026-12-05",
+  "http_requests": 2,
+  "control": {
+    "method": "GET",
+    "path": "/api/documents/CLR-2610-071.xml",
+    "status": 200,
+    "bytes": 1607
+  },
+  "probe": {
+    "method": "POST",
+    "path": "/api/imports/preview",
+    "external_entity_url": "http://127.0.0.1:8097/api/status",
+    "http": 422,
+    "preview_ok": false,
+    "narrative_bytes": 0,
+    "public_status_json_reflected": false,
+    "detail_has_network_error": true,
+    "detail_bytes": 121
+  },
+  "conclusion": "Even same-service loopback HTTP external entity was not reflected; server returns a network-related parser error. Does not distinguish DNS/socket policy details, but no supported SSRF path in this test.",
+  "no_commit": true,
+  "no_flag": true
+}

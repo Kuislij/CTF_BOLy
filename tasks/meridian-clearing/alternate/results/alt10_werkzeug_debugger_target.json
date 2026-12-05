@@ -1,0 +1,15 @@
+{
+  "experiment": "E-ALT-010",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47513273871 job 145653127142",
+  "target_requests": 1,
+  "probe": {
+    "method": "GET",
+    "path": "/console",
+    "http": 404,
+    "bytes": 207,
+    "sha256": "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80",
+    "werkzeug_debug_markers": false
+  },
+  "conclusion": "Standard Werkzeug /console path not exposed. No flag."
+}

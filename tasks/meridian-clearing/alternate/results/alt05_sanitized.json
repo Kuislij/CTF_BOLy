@@ -1,0 +1,27 @@
+{
+  "experiment": "E-ALT-005",
+  "status": "OFFLINE_REVIEW",
+  "run_date_utc": "2026-12-05",
+  "inputs": [
+    "meridian_ctf_handoff(1).zip (nested real traces, initial recon and mock smoke test)",
+    "meridian_stage10_dump.zip",
+    "meridian_stage12_dump.zip"
+  ],
+  "executed_network_requests": 0,
+  "real_trace_archives": 10,
+  "distinct_paths_with_real_statuses": 13,
+  "observed_reconcile_422": 64,
+  "observed_preview_200": 47,
+  "observed_commit_422": 2,
+  "initial_recon_rows": 59,
+  "mock_files_excluded": 16,
+  "confirmed_new_authorization_source": false,
+  "confirmed_new_receipt_id": false,
+  "important_caveats": [
+    "Only archived subset, not entire CTF history",
+    "RCPT-local was a mock fixture identifier, never treat as live receipt",
+    "Known client paths do not imply server-side authorization API",
+    "No raw signed XML or credentials were published"
+  ],
+  "next": "Do not repeat same sources; a genuine historic authorization reference schema or new organizer evidence is needed."
+}

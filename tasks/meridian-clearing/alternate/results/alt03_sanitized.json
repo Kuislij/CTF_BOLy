@@ -1,0 +1,56 @@
+{
+  "experiment": "E-ALT-003",
+  "status": "CONFIRMED_NEGATIVE",
+  "timestamp_utc": "2026-12-05T10:21:06.907260+00:00",
+  "source": "Participant-provided meridian_alt03_dump.zip; all seven raw response bodies checked",
+  "requests_made": 7,
+  "details": [
+    [
+      "/api/documents/compatibility/manifest.json",
+      200,
+      305,
+      "550ea68f4ea205ca06a338b32061c6c10ab8decdded385f39885befd7167950c"
+    ],
+    [
+      "/api/documents/clearing-migration-note.txt",
+      200,
+      328,
+      "9731fe260588d3ec976f8cee23002f37fc661b6a400f7908d3b701ce269914fb"
+    ],
+    [
+      "/api/documents/compatibility/__alt03_missing__.json",
+      404,
+      207,
+      "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80"
+    ],
+    [
+      "/api/documents/compatibility/%6danifest.json",
+      200,
+      305,
+      "550ea68f4ea205ca06a338b32061c6c10ab8decdded385f39885befd7167950c"
+    ],
+    [
+      "/api/documents/compatibility/%2e/manifest.json",
+      404,
+      207,
+      "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80"
+    ],
+    [
+      "/api/documents/compatibility/x/%2e%2e/manifest.json",
+      404,
+      207,
+      "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80"
+    ],
+    [
+      "/api/documents/compatibility/x%2f..%2fmanifest.json",
+      404,
+      207,
+      "e9639e3c4681ce85f852fbac48e2eeee5ba51296dbfec57c200d59b76237ab80"
+    ]
+  ],
+  "dot_alias_verified": false,
+  "parent_public_equivalent_verified": false,
+  "app_py_requested": false,
+  "no_secret_or_token_observed": true,
+  "flag_found": false
+}

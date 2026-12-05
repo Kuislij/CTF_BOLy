@@ -1,0 +1,21 @@
+name: Meridian ALT011 isolated KeyInfo trust test
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt11.yml
+permissions:
+  contents: read
+jobs:
+  self-signed-keyinfo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test issuer pinning with locally verified ephemeral RSA signature
+        shell: bash
+        run: |
+          python3 -m venv /tmp/meridian-alt11-venv
+          /tmp/meridian-alt11-venv/bin/pip install --quiet lxml cryptography
+          /tmp/meridian-alt11-venv/bin/python tasks/meridian-clearing/alternate/meridian_alt11_selfsigned_keyinfo.py

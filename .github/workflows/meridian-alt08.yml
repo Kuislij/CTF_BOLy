@@ -1,0 +1,19 @@
+name: Meridian ALT008 guarded URL decode
+on:
+  push:
+    branches:
+      - research/meridian-alt01-frontend
+    paths:
+      - .github/workflows/meridian-alt08.yml
+permissions:
+  contents: read
+jobs:
+  double-decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run conditional read-only check
+        shell: bash
+        run: |
+          python3 tasks/meridian-clearing/alternate/meridian_alt08_double_decode.py
