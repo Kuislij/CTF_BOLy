@@ -32,3 +32,12 @@
 - **Status:** local technical finding, not a bypass, token, or flag.
 - **Archive:** `results/alt04_local.json` contains sanitized test results and versions. Script saved as `meridian_alt04_lxml_offline.py`.
 - **Next:** no server payload until evidence for a controllable DTD or another actual code-disclosure surface appears. Do not repeat old target `/app/app.py` XXE just to obtain the same parse error.
+
+
+## E-ALT-005 — historical raw XML vs HTTP trace (OFFLINE_REVIEW, 2026-12-05)
+
+- **Hypothesis:** prior Stage 3/4 422 rejections could be due to malformed signed-node canonicalization, even when the response only mentions historic authorization.
+- **Method:** `py meridian_alt05_digest_audit.py "meridian_ctf_handoff(1).zip"` with `lxml`; inspect nested `meridian_stage3_dump.zip` and `meridian_stage4_dump.zip`, compute exclusive-C14N SHA256 of element identified by `ds:Reference URI`, compare to `ds:DigestValue`, correlate with each matching `reconcile_*` trace entry.
+- **Actual:** Stage 3 = 21/21 matching digest, active account/operation `ESCROW-AUDIT-71/release`, separate signed node, and historic 422 error; Stage 4 = 17/17 same. All 38/38 checks pass. Zero new target requests.
+- **Status:** independent offline corroboration using historical real server traces. Neither new token nor flag. Does not verify RSA or prove authorization.
+- **Saved:** helper `meridian_alt05_digest_audit.py`, sanitized `results/alt05_digest_audit.json`; source ZIP remains private. Issue #5.
