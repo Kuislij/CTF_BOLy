@@ -1,0 +1,87 @@
+{
+  "stage": 24,
+  "kind": "offline_lxml_experiment",
+  "executed": "2026-12-05",
+  "environment": {
+    "lxml": "6.1.1",
+    "libxml2": "2.14.6"
+  },
+  "test_count": 9,
+  "passed": 9,
+  "remote_requests": 0,
+  "tests": [
+    {
+      "name": "plain_text_external_entity",
+      "parsed": true,
+      "has_xinclude_node": false,
+      "error_class": null,
+      "expected": true
+    },
+    {
+      "name": "python_external_entity",
+      "parsed": false,
+      "has_xinclude_node": false,
+      "error_class": "XMLSyntaxError",
+      "expected": true
+    },
+    {
+      "name": "cdata_literal",
+      "parsed": true,
+      "has_xinclude_node": false,
+      "error_class": null,
+      "expected": true
+    },
+    {
+      "name": "cdata_entity_wrapper",
+      "parsed": false,
+      "has_xinclude_node": false,
+      "error_class": "XMLSyntaxError",
+      "expected": true
+    },
+    {
+      "name": "xinclude_text_without_processing",
+      "parsed": true,
+      "has_xinclude_node": true,
+      "error_class": null,
+      "expected": true
+    },
+    {
+      "name": "xinclude_text_with_processing",
+      "parsed": true,
+      "has_xinclude_node": false,
+      "error_class": null,
+      "expected": true
+    },
+    {
+      "name": "xinclude_xml_with_processing",
+      "parsed": false,
+      "has_xinclude_node": false,
+      "error_class": "XIncludeError",
+      "expected": true
+    },
+    {
+      "name": "external_dtd_parameter_entity",
+      "parsed": false,
+      "has_xinclude_node": false,
+      "error_class": "XMLSyntaxError",
+      "expected": true
+    },
+    {
+      "name": "internal_dtd_parameter_entity",
+      "parsed": false,
+      "has_xinclude_node": false,
+      "error_class": "XMLSyntaxError",
+      "expected": true
+    }
+  ],
+  "source_trace": {
+    "archive": "materials/meridian_stage5_dump.zip",
+    "entry": "trace.json",
+    "known_outcomes": {
+      "xxe_app_app_py": "422 Document rejected: StartTag invalid element name (app.py line 49)",
+      "xinclude_app_py": "200 Pending validation; narrative empty"
+    }
+  },
+  "conclusion": "Plain external XML entities cannot reliably include arbitrary unescaped Python source. XInclude parse=text works locally only when .xinclude() is called; the server's previously captured response did not expand it. No demonstrated in-band source disclosure.",
+  "next_action": "Avoid another broad XML/URL fuzzing stage. Seek original challenge text/official hints or concrete historic authorization artifacts first."
+}
