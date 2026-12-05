@@ -1,0 +1,13 @@
+{
+  "stage": 32,
+  "utc": "2026-12-05",
+  "scope": "offline only",
+  "tests": 12,
+  "local_xml_parsing": 12,
+  "signed_node_unchanged": 12,
+  "expected_exclusive_c14n_digest": "yx5cba6hpweVUq2T0JnHBPW8RB7c5B8EoL65fz352AQ=",
+  "mock_http_429_and_resume": "PASS (3 first-run rows, 13 eventual rows with 12 valid 422 and one historical 429)",
+  "remote_requests": 0,
+  "flag_found": false,
+  "note": "Tests alias ID attributes: xml:id, id, ID, m:Id and historic node references; no remote responses yet."
+}
