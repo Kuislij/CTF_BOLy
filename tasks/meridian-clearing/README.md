@@ -108,3 +108,11 @@ py scripts/stage12_keyinfo.py 89.108.127.99 8097
 py stage20_signature_epochs.py 89.108.127.99 8097 --stage8 "meridian_stage8_real_dump(1).zip" --stage10 meridian_stage10_dump.zip
 ```
 Два архива должны находиться рядом или пути указываются явно. При отсутствии архивов выполняются только проверки текущей подписи. На сервере Stage 20 ещё не выполнялся.
+
+## Stage 20 — подтверждено 5 декабря 2026
+
+[Stage 20 JSON](results/stage20_summary.json): три подписных эпохи (current, Stage 8, Stage 10) сравнили в версии 3.1 и режиме совместимости 2.4. Текущая подпись: 5/5 × `Historic authorization reference missing`; архивные: 10/10 × `Signature verification failed`. Все 3 вызова `preview` → `Pending validation`, что не является успешной проверкой. Попытки обойти блокировку старой подписью прекращены.
+
+## Stage 21 — инвентаризация источника исторической авторизации
+
+[Stage 21 (GET+OPTIONS only)](scripts/stage21_authorization_discovery.py): публичные документы, манифест совместимости, ссылки на другие документы, ограниченный набор имён API архивов/исторических авторизаций и отрицательный контроль несуществующего маршрута. Результат `meridian_stage21_summary.json`, без `commit`, `reconcile` и XXE. Локальный учебный сервер подтвердил работоспособность алгоритма обнаружения; **на Meridian Stage 21 пока не запускался**. См. [план и интерпретацию](notes/STAGE20_TO_STAGE21.md).
