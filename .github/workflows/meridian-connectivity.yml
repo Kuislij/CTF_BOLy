@@ -1,0 +1,31 @@
+name: Meridian CTF connectivity (read-only)
+on:
+  push:
+    paths:
+      - '.github/workflows/meridian-connectivity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  connectivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Test organizer-approved target with one safe GET
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error
+          url = 'http://89.108.127.99:8097/api/status'
+          req = urllib.request.Request(url, headers={'User-Agent':'Meridian-CTF-Diagnostic/1.0'})
+          try:
+              with urllib.request.urlopen(req,timeout=12) as res:
+                  print('HTTP',res.status)
+                  print('Content-Type',res.headers.get('Content-Type',''))
+                  print('Body (first 400 chars):',res.read(400).decode('utf-8','replace'))
+          except urllib.error.HTTPError as ex:
+              print('HTTP',ex.code)
+              print('Body:',ex.read(300).decode('utf-8','replace'))
+          except Exception as ex:
+              print('Network error:',type(ex).__name__,str(ex)[:220])
+          PY
