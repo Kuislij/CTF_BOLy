@@ -73,3 +73,9 @@ No validated flag, reconciliation token or historic authorization reference. Mai
 ## E-ALT-013 (2026-12-05): evidence-boundary analysis
 
 Reviewed exact recently added ALT-006 through ALT-012 and main Stage 22–29 GitHub records. This is OFFLINE_REVIEW only: zero new requests. The immediate blocker remains a **real historic authorization reference**, not an unverified claim that XML signing, cookie/session initialization, receipt IDs, or client-state reuse works. See `notes/AUTHORIZATION_GAP_MATRIX.md` for concrete confirmed errors and per-hypothesis limits. Main Stage29 workflow is prepared; no server result was present at last check. Do not duplicate its probes.
+
+
+## E-ALT-014 and E-ALT-015 — LIVE results (2026-12-05)
+- **ALT-014 (GitHub Actions 47514700866, CONFIRMED_NEGATIVE):** deliberately malformed XML POST to `/api/imports/commit` gave 422 `Reconciliation proof expired or invalid` **both without** and **with a nonempty bogus `X-Meridian-Reconciliation`** header. Confirms proof isn't bypassed by simple header presence. No valid settlement or mutation. `results/alt14_proof_gate_target.json`.
+- **ALT-015 (GitHub Actions 47514892555, CONFIRMED_NEGATIVE):** attempt to reflect same-service public `http://127.0.0.1:8097/api/status` using an XML external entity in preview returned 422 with a network-related parser error, empty Narrative. No loopback HTTP SSRF read. `results/alt15_loopback_xxe_target.json`.
+- **No confirmed CTF365 flag, authorization reference, receipt ID or reconciliation proof.** The current blocker remains actual source/schema for `Historic authorization reference`. Main Stage29 tested existing batch and escrow values without progress; Stage31/32 may be in progress. Do not retry crypto, SSTI, arbitrary proof tokens, loopback XXE, or path enumeration without new evidence.
