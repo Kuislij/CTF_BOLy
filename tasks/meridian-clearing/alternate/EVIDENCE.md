@@ -46,3 +46,24 @@ Source: private `meridian_alt03_dump.zip`; inspected `summary.json` and **all 7*
 | `compatibility/x%2f..%2fmanifest.json` | 404 | Identical generic 404 body |
 
 **Conclusion:** percent encoding of a filename letter is processed, but tested encoded dot/slash path forms do not resolve to the known document. The script correctly gated further probing: no parent-document alias or `/app/app.py` request was performed. No proof of universal path traversal prevention; this is a narrow negative test. Sanitized metadata in `results/alt03_sanitized.json`.
+
+
+## E-ALT-004 — local XML parser reproduction only (2026-12-05)
+
+**Environment:** Python `lxml 6.1.1.0`, `libxml2 2.14.6`. Nine synthetic-fixture tests executed; all observed parser outcomes match expectations. This environment is **not** known to match the Meridian server's exact library versions. No HTTP requests.
+
+| Synthetic local test | Observed |
+|---|---|
+| External entity with ordinary text | Parsed; fixture reflected |
+| External entity with Python `<` | `StartTag: invalid element name` |
+| External entity with Python `<` and `&` | Parse failed (also `xmlParseEntityRef: no name`) |
+| Internal-subset parameter-entity CDATA construction | `PEReferences forbidden in internal subset` |
+| Controlled external-DTD CDATA for `<`-only file | Parsed, fixture text reflected |
+| Same external-DTD construction for file containing `&` | `EntityValue: '&' forbidden except for entities references` |
+| `data:` URI as external DTD | File/DTD not loaded |
+| XInclude after normal XML parse | Include remains unexpanded |
+| XInclude after explicit `xinclude()` API | Synthetic file included |
+
+**Important limits:** The successful external DTD case relies on owning a local DTD; the CTF target does not have a verified attacker-writable or controlled external DTD. In-band source exfiltration of arbitrary Python text is unproven. This result cannot be presented as a live server bypass.
+
+Reproduction: `meridian_alt04_lxml_offline.py`; structured output `results/alt04_local.json`.
