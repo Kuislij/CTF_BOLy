@@ -1,0 +1,64 @@
+{
+  "stage": 22,
+  "utc": "2026-12-05T10:43:55.585648+00:00",
+  "source": "User-submitted Stage 22 summary/state, verified complete",
+  "requests_complete": 48,
+  "pending_count": 0,
+  "by_status": {
+    "200": 3,
+    "404": 45
+  },
+  "groups": {
+    "authorization": {
+      "404": 16
+    },
+    "batch_context": {
+      "404": 12
+    },
+    "compatibility": {
+      "404": 8
+    },
+    "documentation": {
+      "404": 6
+    },
+    "method_inventory": {
+      "200": 3,
+      "404": 2
+    },
+    "negative_control": {
+      "404": 1
+    }
+  },
+  "observations": [
+    {
+      "method": "GET",
+      "path": "/api/receipts/CLR-2610-071",
+      "status": 404,
+      "content_type": "application/json",
+      "bytes_seen": 30,
+      "sha256_prefix": "ae106a6bb9c3486d",
+      "note": "Different 404 shape from unrecognized URLs; consistent with existing dynamic receipt endpoint but no matching receipt for this parameter"
+    },
+    {
+      "method": "OPTIONS",
+      "paths": [
+        "/api/imports/preview",
+        "/api/imports/reconcile",
+        "/api/imports/commit"
+      ],
+      "status": 200,
+      "allow": "POST, OPTIONS"
+    },
+    {
+      "method": "GET",
+      "path": "/api/__stage22_absent_control__",
+      "status": 404,
+      "content_type": "text/html; charset=utf-8",
+      "bytes_seen": 207,
+      "sha256_prefix": "e9639e3c4681ce85"
+    }
+  ],
+  "interpretation": "Blind enumeration did not reveal a public historic authorization API. All 44 non-control GET candidate URLs returned generic 404 except the receipt-shaped JSON 404. One negative-control GET returned generic HTML 404. Next prioritize passive crawl of links and JS over broad guessing. Previous Stage21 was rate-limited; Stage22 completed without HTTP 429.",
+  "rate_limited": false,
+  "flag_found": false
+}
