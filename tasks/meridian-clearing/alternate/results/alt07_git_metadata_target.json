@@ -1,0 +1,25 @@
+{
+  "experiment": "E-ALT-007-GIT",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47512780554 job 145651607778",
+  "target_requests": 3,
+  "controls": {
+    "source_xml_status": 200,
+    "source_xml_bytes": 1607
+  },
+  "probes": [
+    {
+      "path": "file:///app/.git/HEAD",
+      "preview_http": 200,
+      "narrative_bytes": 0,
+      "detail_bytes": 0
+    },
+    {
+      "path": "file:///app/.git/config",
+      "preview_http": 200,
+      "narrative_bytes": 0,
+      "detail_bytes": 0
+    }
+  ],
+  "conclusion": "No readable Git metadata reflected; empty narrative not proof of file absence. No flag, credential, reconcile or commit."
+}
