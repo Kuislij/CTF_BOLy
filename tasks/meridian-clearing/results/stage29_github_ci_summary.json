@@ -1,0 +1,25 @@
+{
+  "stage": 29,
+  "workflow_run": 47514291118,
+  "cases": 13,
+  "results_by_error": {
+    "422 Historic authorization reference missing": 13
+  },
+  "values_tested": [
+    "CLR-2610-062",
+    "CLR-2610-068",
+    "CLR-2610-058",
+    "ESCROW-AUDIT-71",
+    "MCL-31",
+    "INST-071-A"
+  ],
+  "locations": [
+    "m:Extensions/m:HistoricAuthorizationRef",
+    "m:Extensions/m:HistoricAuthorization/m:Reference@URI; m:AuthorizationHistory/m:Authorization@Ref and m:ArchiveReplay",
+    "baseline"
+  ],
+  "token_found": false,
+  "flag_found": false,
+  "observation": "No change from baseline on known settled batch refs or archive ledger ref; no evidence that these known IDs are the missing history authorization record.",
+  "notes": "All signed original nodes/digests unchanged. No commit and rate-limited to one reconcile POST per 13 seconds."
+}
