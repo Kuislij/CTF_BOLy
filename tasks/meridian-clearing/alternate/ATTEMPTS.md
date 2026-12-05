@@ -13,3 +13,12 @@
 - **Actual:** no previously unknown API endpoints; `/static/app.js.map` absent (404); no historic authorization format or valid receipt ID revealed; `/api/receipts/` already known.
 - **Conclusion:** stop frontend/sourcemap path unless UI build or app.js hash changes. Not a bypass. No flag, receipt, proof, reconcile or commit occurred in this experiment.
 - **Commit policy:** raw assets remain private; sanitized result in `results/E-ALT-001_summary.json`.
+
+
+## E-ALT-003 (2026-12-05 10:21:06 UTC; CONFIRMED_NEGATIVE)
+
+- **Hypothesis:** an encoded path-segment alias might resolve to the known public manifest, allowing a controlled parent-path equivalence check and, only if positive, a known-file source check.
+- **Run:** `py meridian_alt03_paths.py` from PR #2; seven GETs, max twelve, no POST or commit. User-submitted private archive `meridian_alt03_dump.zip` (all seven raw bodies reviewed).
+- **Observed:** controls 200 manifest, 200 migration note, 404 nonexistent. `%6danifest.json` 200 and byte-identical. `%2e`, `x/%2e%2e`, `x%2f..%2f` paths all 404 and same hash as nonexistent control.
+- **Result:** `dot_alias_verified=false`, `parent_public_equivalent_verified=false`; deeper parent and `app.py` requests intentionally skipped. No newly found document, flag, or reconciliation token.
+- **Evidence:** `results/alt03_sanitized.json` on this branch, Issue #3. Raw ZIP stays private.
