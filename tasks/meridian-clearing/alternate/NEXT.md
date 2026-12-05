@@ -88,3 +88,10 @@ Main Stage 25 is concurrently testing historical-reference values; avoid overlap
 Three known settled batch references all produce identical JSON 404 from the existing receipt route, matching Stage22 pending batch 071. A real separate `RCPT-...` identifier is required for this lookup; guessing random 12-character IDs is not justified. Stop trying batch IDs as receipt keys.
 
 Current independently tested dead ends: client JS/sourcemap, a limited encoded document path canonicalization, classic and nested local DTD tricks, external HTTPS DTD canary, signed digest alterations, and settled batch receipt cross-lookup. Main Stage25 likewise returned `Historic authorization reference missing` for all 13 reference-value cases. The only strongly evidenced unresolved prerequisite is the actual historical authorization reference's format/source; avoid speculative large-scale brute forcing and fabricated flag claims.
+
+
+## E-ALT-009 — verified negative
+
+Randomly provided ds:KeyInfo RSAKeyValue is not trusted by Meridian: original issuer signature survives, but a mathematically correct self-signature under the foreign key is rejected. This eliminates KeyInfo key substitution as an alternative to the still-missing historical authorization reference. Do not retry with arbitrary keys or broaden malformed RSA signatures without new server evidence.
+
+**Critical remaining gap:** actual source/format of historic authorization. Known public docs/JS/API inventory, DTD variants, receipt lookups and 13 new Stage25 ref values have not supplied it. Do not fabricate a flag or claim progress merely from repeated 422.
