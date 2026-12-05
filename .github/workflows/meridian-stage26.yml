@@ -1,0 +1,18 @@
+name: Meridian CTF Stage26 XMLDSig trust probe
+on:
+  push:
+    paths:
+      - 'tasks/meridian-clearing/scripts/stage26_keyinfo.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage26:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XMLDSig diagnostic libraries
+        run: python3 -m pip install --quiet --user lxml cryptography
+      - name: Test issuer trust with locally verifiable signatures (no commit)
+        run: python3 tasks/meridian-clearing/scripts/stage26_keyinfo.py --delay 16
