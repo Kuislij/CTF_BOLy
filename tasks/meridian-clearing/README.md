@@ -60,3 +60,11 @@ py scripts/stage12_keyinfo.py 89.108.127.99 8097
 ## Stage 15 — подготовлено, удалённый результат ещё не получен
 
 Следующая проверка — **по одному изменять поля текущей инструкции**, оставляя Batch 071 и оригинальную подписанную инструкцию неизменными: Account, Operation, Amount, Currency. [Скрипт Stage 15](scripts/stage15_posting_fields.py) формирует девять вариантов и только вызывает `reconcile` (без `commit`). Локальная генерация XML и SHA-256 подписанного узла проверены. Запуск: `py scripts/stage15_posting_fields.py 89.108.127.99 8097`. Результат: `meridian_stage15_summary.json` без сырых XML и токенов.
+
+## Stage 15 — подтверждено 5 декабря 2026
+
+По реальному дампу [results/stage15_summary.json](results/stage15_summary.json): 8/9 вариантов (исходный, обёрнутый, изменение Account/Operation/Amount) дали `422 Historic authorization reference missing`. **Только смена валюты на EUR при Batch=CLR-2610-071 дала `422 Batch routing mismatch`.** Токенов нет. Вместе со Stage 14 это указывает на проверку активной пары Batch/Currency, но ещё не раскрывает её источник.
+
+## Stage 16 — подготовлено (ожидается серверный результат)
+
+[Stage 16 — проверка пары Batch/Currency](scripts/stage16_batch_currency.py) сопоставляет пакеты `071/PLN`, `068/EUR`, `062/PLN`, `058/EUR` с несовместимыми сочетаниями; исходная подписанная `INST-071-A` сохранена. Перед отправкой выполняет GET `/api/batches` и прекращает работу при изменении опубликованных валют. Делает только `reconcile`, без `commit`. Локально восемь XML проверены, дайджест подписанного узла неизменен. Запуск: `py scripts/stage16_batch_currency.py 89.108.127.99 8097`. Отчёт — `meridian_stage16_summary.json`, без XML/токенов.
