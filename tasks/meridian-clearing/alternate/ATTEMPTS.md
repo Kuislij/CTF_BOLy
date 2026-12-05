@@ -70,3 +70,11 @@
 - **Command:** one-shot GitHub Actions `.github/workflows/meridian-alt07-once.yml`, workflow run 47512713737. Script `meridian_alt07_canary.py`, fresh original GET + one modified preview POST.
 - **Real response:** source GET 200, preview POST 422 `Entity 'alt07' not defined`; no canary in narrative.
 - **Status:** negative for this public HTTPS DTD. No proof all network schemes are blocked; no token or flag. Sanitized metadata in `results/alt07_target.json`.
+
+
+## E-ALT-008 — settled batch receipt IDs (CONFIRMED_NEGATIVE)
+
+- **Hypothesis:** Stage22's pending batch 071 returned receipt 404 because it was not settled, whereas already settled batches might be accepted as receipt identifiers.
+- **Run:** Github Actions one-shot workflow `meridian-alt08-once.yml`, run 47513103341, job 145652613056, 2026-12-05. Exactly three GETs to `/api/receipts/CLR-2610-{068,062,058}`, bounded and spaced. No POST, commit or random ID scans.
+- **Actual:** three `404 application/json` responses of length 30 and identical SHA256 `ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c`. No 429 or positive content.
+- **Conclusion:** registered batch IDs are not receipt identifiers in this API. Stop this specific cross-lookup. Real `RCPT-...` ID still unknown. Sanitized metadata in `results/alt08_target.json`; issue #12.
