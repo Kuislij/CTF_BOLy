@@ -52,3 +52,12 @@
 **Результат:** 10 реальных trace, 13 путей с HTTP-статусами, 64 `reconcile` 422, 47 `preview` 200 в этом наборе. Все доступные 200 API — уже документированные. Реальных receipt IDs и дополнительных authorization routes не получено; `RCPT-local` — фиктивный id в mock, не реальная квитанция.
 
 **Статус:** CONFIRMED по старым архивам, но только OFFLINE_REVIEW, без новой эксплуатации. Код `meridian_alt05_trace_audit.py`, результат `results/alt05_sanitized.json`. Избегать утверждения, будто это вся история запросов или текущий серверный статус.
+
+
+## E-ALT-006 — live bounded PE probe (CONFIRMED_NEGATIVE, 2026-12-05)
+
+- **Hypothesis:** an older libxml2 behavior might allow nested parameter entities to bypass internal-subset restrictions, enabling controlled file text inclusion despite XML metacharacters.
+- **Run:** one-shot GitHub Actions workflow `meridian-alt06-once.yml`, run 47512347525, job 145650256852, from PR #2. The script `meridian_alt06_pe_version_probe.py` sent GET `/api/documents/CLR-2610-071.xml` and POST `/api/imports/preview`, no reconcile/commit.
+- **Safe reference only:** `file:///app/requirements.txt`, whose text was already disclosed in prior authorized XXE controls; no app.py, secrets or flag paths requested.
+- **Actual:** GET 200, 1607 bytes; POST 422 `PEReferences forbidden in internal subset, line 7, column 4 (<string>, line 7)`; `narrative_length=0`, `known_requirements_reflected=false`.
+- **Conclusion:** server rejects this nested PE technique. Do not retry the same mutation or infer the server's precise library version. No token, receipt, authorization or flag. Sanitized metadata in `results/alt06_target.json`.
