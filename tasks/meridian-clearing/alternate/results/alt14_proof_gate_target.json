@@ -1,0 +1,22 @@
+{
+  "experiment": "E-ALT-014",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "GitHub Actions live target run 47514700866 / job 145657556428",
+  "date": "2026-12-05",
+  "method": "Two malformed XML POST /api/imports/commit; no valid XML, no real token",
+  "tests": [
+    {
+      "case": "missing_proof_header",
+      "http": 422,
+      "detail": "Reconciliation proof expired or invalid"
+    },
+    {
+      "case": "bogus_nonempty_proof_header",
+      "http": 422,
+      "detail": "Reconciliation proof expired or invalid"
+    }
+  ],
+  "conclusion": "Even nonempty arbitrary proof header rejected before XML parsing. Presence-only bypass hypothesis excluded for this header value; no settlement modification or flag.",
+  "token_observed": false,
+  "flag_found": false
+}
