@@ -1,0 +1,18 @@
+{
+  "stage": 26,
+  "source": "GitHub Actions live CTF runner",
+  "workflow_run": 47513466491,
+  "cases": [
+    "resign_without_keyinfo",
+    "resign_x509_cert",
+    "resign_rsa_keyvalue",
+    "resign_x509_with_signed_authref",
+    "resign_keyvalue_with_signed_authref"
+  ],
+  "all_http_status": 422,
+  "all_details": "Signature verification failed",
+  "all_local_crypto_checks_passed": true,
+  "token_returned": false,
+  "flag_observed": false,
+  "interpretation": "Untrusted client-supplied X509 and RSAKeyValue do not override the server's pinned signing key."
+}
