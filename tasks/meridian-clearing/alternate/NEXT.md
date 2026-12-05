@@ -69,3 +69,8 @@ See `meridian_alt05_digest_audit.py` / `results/alt05_digest_audit.json` / Issue
 - **Никакой флаг не подтверждён.** ALT-005 не обращался к серверу и не вызывал `commit`.
 
 Issue #6, `meridian_alt05_trace_audit.py`, `results/alt05_sanitized.json`.
+
+
+## E-ALT-006 — remote COMPLETE (negative)
+
+The target accepts a normal fresh public signed XML GET, but rejects the nested-PE `preview` variant with `PEReferences forbidden in internal subset`. No further trial of this same technique. Unlike local container, GitHub Actions can reach CTF host; prefer it for a *few bounded, evidence-derived* future checks rather than asking the participant to run many scripts, and keep public logs/commits secret-free. Current historic-authorization reference source is still unknown.
