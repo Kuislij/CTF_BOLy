@@ -38,3 +38,14 @@ Upload \`meridian_alt03_dump.zip\` privately into this chat. **No live result ye
 Seven real GETs: ordinary encoded filename letter `%6d` resolves, but `%2e`, `%2e%2e` and `%2f` segment checks produce generic 404. No verified path-segment normalization foothold, so the script never tested a parent-path or `app.py`. Do not repeat these requests or brute-force more path encodings without new evidence.
 
 **Next evidence requirement:** a real historical authorization record, official specification/organizer hint, or genuinely novel observed protocol artifact. The current alternatives (frontend JavaScript/sourcemaps and these URL aliases) provide no new archive/authorization information. Also no known valid receipt or reconciliation token. Related Issue #3 and `results/alt03_sanitized.json`.
+
+
+## E-ALT-004 — LOCAL_TEST_ONLY / complete
+
+Nine local parser checks distinguish direct XXE, internal-subset entity restrictions, controlled external-DTD CDATA, `data:` DTD, and XInclude. No supported remote source-read payload emerged, and **no target probes were sent**.
+
+**Trigger for any next experiment:** actual access to an attacker-controlled DTD on the organizer-authorized target, a newly identified XML-parsing operation that explicitly processes XInclude, or concrete challenge evidence of the historic authorization schema. Until one of those appears, do **not** automate DTD filename guesses, remote callbacks, or unrelated routes; doing so would repeat low-information prior trials.
+
+The previous target `app.py` line-49 error is evidence of XML parser interpreting source as markup, not evidence that a CDATA wrapper would work there.
+
+See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
