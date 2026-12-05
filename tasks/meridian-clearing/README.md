@@ -134,3 +134,10 @@ py stage20_signature_epochs.py 89.108.127.99 8097 --stage8 "meridian_stage8_real
 ## Stage 24 — локальное исследование XXE/XInclude, завершено
 
 Повторно изучен реальный Stage 5 trace: `/app/app.py` вызвал `StartTag: invalid element name`, а `XInclude parse=text` в `preview` вернул пустой narrative. Локально на lxml 6.1.1/libxml2 2.14.6 выполнены **9/9** воспроизводимых проверок внешних сущностей, CDATA, параметрических сущностей и XInclude. `XInclude parse=text` может читать Python-код только при **явном** вызове `.xinclude()` — его работа на Meridian не подтверждена. Исходник не получен; новых запросов к серверу не было. См. [notes/STAGE24_XXE_SOURCE_FEASIBILITY.md](notes/STAGE24_XXE_SOURCE_FEASIBILITY.md), [скрипт](scripts/stage24_lxml_local_lab.py) и [результаты](results/stage24_lxml_local_results.json).
+
+
+## Stage 30 — расширенный офлайн-аудит, без поиска флага
+
+[Полный технический отчёт](notes/STAGE30_OFFLINE_ANALYSIS.md) · [Обезличенные итоги](results/stage30_offline_summary.json) · [Пересчёт 120 ответов](scripts/stage30_recount.py).
+
+В ранних архивных трассах найдено 83 вызова `reconcile` (все HTTP 422), в Stage 13–20 ещё 120 (все HTTP 422). Итого **203 зарегистрированных вызова**, часть сценариев повторялась. Локально построена синтетическая модель RSA-SHA256/XSW из **28 тестов**, в **13** случаях нестрогое связывание подписанной и проводимой инструкции даёт иной результат, чем строгая проверка. Это **не подтверждённая уязвимость Meridian** и не решение задания. Новых HTTP-запросов не было. Полный код и JSON сценариев переданы отдельным архивом в ChatGPT; в репозитории лежат отчёт, краткая сводка и скрипт пересчёта.
