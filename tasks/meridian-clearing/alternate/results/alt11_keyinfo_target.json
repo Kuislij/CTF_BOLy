@@ -1,0 +1,36 @@
+{
+  "experiment": "E-ALT-011-KEYINFO",
+  "utc": "2026-12-05T11:17:06Z",
+  "status": "CONFIRMED_NEGATIVE",
+  "source": "Live GitHub Actions run 47513650617 job 145654300511",
+  "test": "Self-signed RSA2048 XMLDSig with ds:KeyInfo/RSAKeyValue vs unchanged server XML",
+  "controls": [
+    {
+      "step": "GET original",
+      "status": 200,
+      "bytes": 1607
+    },
+    {
+      "step": "reconcile original unchanged",
+      "status": 422,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false,
+      "flag_found": false
+    },
+    {
+      "step": "reconcile selfsigned with KeyInfo",
+      "status": 422,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "flag_found": false
+    }
+  ],
+  "offline_signature_validated": true,
+  "server_keyinfo_trust_confirmed": false,
+  "token_found": false,
+  "flag_found": false,
+  "interpretation": "Server did not accept self-signed XML with supplied RSAKeyValue. This supports issuer-key pinning but cannot distinguish exact key-selection implementation.",
+  "no_commit": true,
+  "no_private_key_saved": true,
+  "no_raw_xml_uploaded": true
+}
