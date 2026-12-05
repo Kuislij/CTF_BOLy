@@ -1,0 +1,61 @@
+{
+  "stage": 32,
+  "workflow_run": 47515228643,
+  "source": "Live GitHub Actions HTTP response metadata on fresh original XML",
+  "checks": [
+    {
+      "name": "signed_xml",
+      "http": 200,
+      "content_type": "application/xml; charset=utf-8",
+      "header_names": [
+        "Server",
+        "Date",
+        "Connection",
+        "Content-Disposition",
+        "Cache-Control",
+        "Content-Type",
+        "Content-Length"
+      ]
+    },
+    {
+      "name": "preview",
+      "http": 200,
+      "content_type": "application/json",
+      "header_names": [
+        "Server",
+        "Date",
+        "Connection",
+        "Content-Type",
+        "Content-Length"
+      ],
+      "json_keys": [
+        "format",
+        "instruction",
+        "narrative",
+        "ok",
+        "signature_state"
+      ]
+    },
+    {
+      "name": "reconcile",
+      "http": 422,
+      "content_type": "application/json",
+      "header_names": [
+        "Server",
+        "Date",
+        "Connection",
+        "Content-Type",
+        "Content-Length"
+      ],
+      "json_keys": [
+        "detail",
+        "error",
+        "ok"
+      ],
+      "detail": "Historic authorization reference missing"
+    }
+  ],
+  "flag_found": false,
+  "token_found": false,
+  "observation": "No contextual X-Meridian, authorization, Link, Location, or WWW-Authenticate response header in any response."
+}
