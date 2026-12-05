@@ -47,3 +47,8 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 ## E-ALT-006 — target result (2026-12-05)
 
 **CONFIRMED_NEGATIVE:** a one-shot GitHub Actions run (workflow run 47512347525) reached actual Meridian and issued one GET of published source XML (200, 1607 bytes) plus one safe POST to `preview` using an internal-subset nested parameter entity that referenced only the previously disclosed `/app/requirements.txt`. Target returned HTTP 422 `PEReferences forbidden in internal subset, line 7, column 4`. No `narrative` dependency text, token or flag. Thus this exact technique does not bypass the target parser; target library version remains unknown. GitHub Actions connectivity is confirmed and can support carefully bounded further tests. See Issue #7 and `results/alt06_target.json`.
+
+
+## E-ALT-007 — real external DTD canary (2026-12-05)
+
+**CONFIRMED_NEGATIVE:** GitHub Actions run 47512713737 (job 145651394674) confirmed harmless public DTD file is reachable from GitHub runner. POST `/api/imports/preview` using this HTTPS DTD in DOCTYPE returned HTTP 422 `Entity 'alt07' not defined`, and the benign canary was not expanded. One GET of original XML plus one POST, no secret files, reconcile or commit. This does not exclude other external DTD transports, but no attacker-controlled external DTD route is supported by current evidence. See Issue #8 and `results/alt07_target.json`.
