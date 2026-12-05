@@ -1,0 +1,78 @@
+{
+  "stage": 21,
+  "utc": "2026-12-05T10:21:34.716359+00:00",
+  "source": "Sanitized from user-submitted Stage 21 JSON; no full response bodies retained",
+  "goal": "Find documented historic-authorization references and associated API routes",
+  "results": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/static/app.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/batches",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/compatibility/manifest.json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/compatibility/resolver-2026-10.log",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/compatibility/clearing-dtd.diff",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/compatibility/route-review.txt",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/clearing-migration-note.txt",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/documents/CLR-2610-071.xml",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/robots.txt",
+      "status": 429
+    }
+  ],
+  "analysis": {
+    "total_requests": 11,
+    "successful_requests": 10,
+    "rate_limited_requests": 1,
+    "rate_limited_at": "/robots.txt",
+    "authorization_candidate_requests": 0,
+    "options_requests": 0,
+    "promising_candidates": [],
+    "notes": [
+      "Stage 21 stopped before probing authorization-specific APIs, so it cannot establish whether those endpoints exist.",
+      "The public app.js implements preview, reconcile, commit; no separate historic authorization API established.",
+      "Migration manifest exposes three previously known compatibility documents.",
+      "/static/r.json and /static/res.json were merely extracted strings and are not confirmed endpoints."
+    ]
+  }
+}
