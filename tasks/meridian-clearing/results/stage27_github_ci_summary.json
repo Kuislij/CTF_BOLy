@@ -1,0 +1,48 @@
+{
+  "stage": 27,
+  "workflow_run": 47513704547,
+  "source": "Live GitHub Actions XXE preview probes against organizer-authorized Meridian instance",
+  "requests": 8,
+  "flag_found": false,
+  "control": {
+    "path": "/app/private/integration-catalog.xml",
+    "http": 200,
+    "narrative_length": 229
+  },
+  "probes": [
+    {
+      "path": "/flag",
+      "length": 0,
+      "http": 200
+    },
+    {
+      "path": "/app/flag",
+      "length": 0,
+      "http": 200
+    },
+    {
+      "path": "/app/private/flag",
+      "length": 0,
+      "http": 200
+    },
+    {
+      "path": "/run/secrets/flag",
+      "length": 0,
+      "http": 200
+    },
+    {
+      "path": "/app/private/authorization-register",
+      "length": 0,
+      "http": 200
+    },
+    {
+      "path": "/proc/self/mountinfo",
+      "length": 3469,
+      "http": 200,
+      "matched_keywords": [
+        "app"
+      ]
+    }
+  ],
+  "caveat": "Empty XXE narrative is not proof of missing file; raw content and secrets were not logged."
+}
