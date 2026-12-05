@@ -1,0 +1,47 @@
+{
+  "experiment": "E-ALT-001",
+  "run_timestamp_utc": "2026-12-05T10:09:01.894100+00:00",
+  "source": "user-provided meridian_alt01_dump.zip",
+  "status": "CONFIRMED_NEGATIVE",
+  "requests": [
+    [
+      "/",
+      "GET",
+      200,
+      8383
+    ],
+    [
+      "/receipts",
+      "GET",
+      404,
+      207
+    ],
+    [
+      "/settlements",
+      "GET",
+      404,
+      207
+    ],
+    [
+      "/static/app.js",
+      "GET",
+      200,
+      3985
+    ],
+    [
+      "/static/app.js.map",
+      "GET",
+      404,
+      207
+    ]
+  ],
+  "key_findings": [
+    "single-page frontend with client-side view toggles",
+    "known three-step preview/reconcile/commit and receipt ID lookup flow",
+    "source map 404",
+    "no new authorization path, flag, reconciliation token or receipt ID observed"
+  ],
+  "flags_found": false,
+  "tokens_observed": false,
+  "raw_assets_published": false
+}
