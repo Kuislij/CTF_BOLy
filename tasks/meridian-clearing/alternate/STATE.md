@@ -35,3 +35,10 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 **CONFIRMED from historical target evidence + independent offline digest recomputation; NO new requests.** Inspected actual raw XML and original HTTP trace JSON from 21 Stage 3 and 17 Stage 4 payloads. In **38/38**, the referenced `INST-071-A` node has correct SHA256 over exclusive XML canonicalization; **38/38** have a distinct active `ESCROW-AUDIT-71/release` instruction; **38/38** previously received HTTP 422 `Historic authorization reference missing`. The two nodes are different in every case. This rules out *accidental DigestValue alteration* as the explanation for these 38 errors, but not a signature key/issuer issue in future samples. It does NOT prove RSA signature success or posting permission.
 
 **Decision:** further XML wrapping without obtaining a real historic authorization source has very low discriminating value. The unmodified original also fails at historic authorization; server records/specification are the primary unknown. See Issue #5 and `results/alt05_digest_audit.json`. Do not publish raw handoff.
+
+
+## E-ALT-005 — архивный аудит происхождения доказательств (OFFLINE_REVIEW, 2026-12-05)
+
+В рамках отдельного анализа трёх уже сохранённых ZIP (`meridian_ctf_handoff(1).zip`, Stage 10 и Stage 12) изучено **10 реальных trace.json** и стартовый манифест разведки (59 строк). Никаких запросов к серверу. В этих трассах обнаружено 13 конкретных API-путей со статусами, включая **64 ответа 422 на reconcile** и **47 ответов 200 на preview**. Все пути с HTTP 200 уже известны по предыдущему исследованию. Нового источника historic authorization или валидного receipt ID не найдено.
+
+**Принципиально:** в прежних smoke-тестах была фиктивная квитанция `RCPT-local`; этот источник исключён из реальных подтверждений. Всего проигнорированы 16 файлов внутри mock/smoketest ZIP. Находка не свидетельствует о получении флага. См. `results/alt05_sanitized.json`, `meridian_alt05_trace_audit.py`, Issue #6.
