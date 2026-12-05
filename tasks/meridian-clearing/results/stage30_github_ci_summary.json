@@ -1,0 +1,72 @@
+{
+  "stage": 30,
+  "workflow_run": 47514651732,
+  "source": "Live GitHub Actions constrained file XXE and source GET probe",
+  "total_probes": 11,
+  "flag_found": false,
+  "xxe_flag_txt_paths": [
+    {
+      "path": "/app/flag.txt",
+      "http": 200,
+      "narrative_length": 0
+    },
+    {
+      "path": "/flag.txt",
+      "http": 200,
+      "narrative_length": 0
+    },
+    {
+      "path": "/app/private/flag.txt",
+      "http": 200,
+      "narrative_length": 0
+    },
+    {
+      "path": "/run/secrets/flag.txt",
+      "http": 200,
+      "narrative_length": 0
+    },
+    {
+      "path": "/tmp/flag.txt",
+      "http": 200,
+      "narrative_length": 0
+    },
+    {
+      "path": "/home/ctf/flag.txt",
+      "http": 200,
+      "narrative_length": 0
+    }
+  ],
+  "get_source_paths": [
+    {
+      "path": "/app.py",
+      "http": 404,
+      "bytes": 207,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/static/../app.py",
+      "http": 404,
+      "bytes": 207,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/static/%2e%2e/app.py",
+      "http": 404,
+      "bytes": 207,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/static/..%2fapp.py",
+      "http": 404,
+      "bytes": 207,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/static/%2e%2e%2fapp.py",
+      "http": 404,
+      "bytes": 207,
+      "content_type": "text/html; charset=utf-8"
+    }
+  ],
+  "note": "These probes did not retrieve any file content; empty XXE output cannot prove nonexistence of a file."
+}
