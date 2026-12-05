@@ -4,7 +4,7 @@ import html, json, os, re, time, urllib.request, urllib.error
 HOST=os.getenv('MERIDIAN_TARGET','http://89.108.127.99:8097').rstrip('/')
 RECON='/api/imports/reconcile'; PREVIEW='/api/imports/preview'; DOC='/api/documents/CLR-2610-071.xml'
 SIGN=re.compile(rb'<m:Instruction Id="INST-071-A">.*?</m:Instruction>',re.S)
-FLAG=re.compile(rb'CTF365\\{[^}\\r\\n]{1,250}\\}')
+FLAG=re.compile(rb'CTF365\{[^}\r\n]{1,250}\}')
 DTD=b'<!DOCTYPE m:ClearingEnvelope SYSTEM "file:///app/private/clearing.dtd">'
 STATE={'last':0.,'request_count':0}
 
