@@ -78,3 +78,12 @@
 - **Run:** Github Actions one-shot workflow `meridian-alt08-once.yml`, run 47513103341, job 145652613056, 2026-12-05. Exactly three GETs to `/api/receipts/CLR-2610-{068,062,058}`, bounded and spaced. No POST, commit or random ID scans.
 - **Actual:** three `404 application/json` responses of length 30 and identical SHA256 `ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c`. No 429 or positive content.
 - **Conclusion:** registered batch IDs are not receipt identifiers in this API. Stop this specific cross-lookup. Real `RCPT-...` ID still unknown. Sanitized metadata in `results/alt08_target.json`; issue #12.
+
+
+## E-ALT-009 — cryptographic trust-boundary check (CONFIRMED_NEGATIVE)
+
+- **Hypothesis:** the verifier might use attacker-supplied `ds:KeyInfo` to verify arbitrary self-signed XML rather than a trusted issuer key.
+- **Experiment:** GitHub Actions run 47513387257/job 145653480581; fetch fresh signed source, preserve signed Instruction/digest and SignedInfo, generate ephemeral 2048-bit RSA key, insert KeyInfo RSAKeyValue, compare unchanged issuer signature (A) with re-signed SignedInfo (B). Exactly one GET and two POST /api/imports/reconcile; no release or commit.
+- **A:** issuer signature + foreign KeyInfo -> `422 Historic authorization reference missing`.
+- **B:** self-signed + same foreign KeyInfo -> `422 Signature verification failed`.
+- **Conclusion:** server does not trust foreign KeyInfo as signing authority, despite the locally valid self-signature. No token, flag, or receipt. See `results/alt09_target.json`, Issue #14.
