@@ -86,3 +86,13 @@ py scripts/stage12_keyinfo.py 89.108.127.99 8097
 [Stage 18: XML error-precedence matrix](scripts/stage18_error_precedence.py) использует [Stage 17 Python-модуль](scripts/stage17_validation_matrix.py) из той же папки. Направления: 2 baseline, 12 сочетаний ошибок подписи/дайджеста/маршрута, 14 эквивалентных или пограничных XML-представлений Batch/Currency, 8 тестов пространства имён/вложенных полей. Файлы сформированы и проверены локально, исходный подписанный узел сохранён и его дайджест `yx5cba6hpweVUq2T0JnHBPW8RB7c5B8EoL65fz352AQ=` совпадает.
 
 Запуск: `py scripts/stage18_error_precedence.py 89.108.127.99 8097` — `reconcile` only, без `commit`. Результат `meridian_stage18_summary.json`, без XML, cookie и токенов. Серверный результат Stage 18 ещё не получен.
+
+## Stage 18 — подтверждено 5 декабря 2026
+
+[Stage 18: 36 реальных ответов](results/stage18_summary.json): 20 × `Historic authorization reference missing`, 5 × `Incomplete active instruction`, 4 × `Batch routing mismatch`, 3 × `Signature verification failed`, 3 × `Reference digest mismatch`, 1 × `Signature reference is ambiguous`. Это подтверждает порядок проверок: полнота активных полей → разрешение ссылки подписи → дайджест / RSA → Batch/Currency → историческая авторизация. CDATA/NCR/XML-комментарии не обходят маршрутизацию. Токенов нет.
+
+## Stage 19 — исследование происхождения подписи (пока не выполнено на сервере)
+
+**Новый факт по старым ZIP:** два оригинальных подписанных XML из Stage 8 и Stage 10 байт-в-байт совпадают во всём, кроме `ds:SignatureValue`. Хеши подписи: `76ae3f66f93161d545d7` и `a658195578d229ff7f6d`. Нельзя автоматически считать это ротацией ключа; см. [notes/SIGNATURE_PROVENANCE.md](notes/SIGNATURE_PROVENANCE.md).
+
+[Stage 19](scripts/stage19_signature_lifecycle.py): 10 циклов GET свежего оригинала и POST неизменённого XML в `reconcile`; 4 служебных GET, всего **24 запроса** (или 25 при указании `--baseline-zip`). Сравниваются только SHA-256-хеши `SignatureValue` и `SignedInfo`, а также результат проверки старого исходного XML. Запуск из каталога scripts (нужны Stage 17/18 рядом): `py stage19_signature_lifecycle.py 89.108.127.99 8097`. Отчёт `meridian_stage19_summary.json`, без `commit` и сохранения подлинного XML/токенов.
