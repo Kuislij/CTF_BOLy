@@ -1,0 +1,25 @@
+{
+  "stage": 31,
+  "workflow_run": 47514931255,
+  "source": "Live GitHub Actions bounded XML ID and reference alias diagnostic",
+  "requests": 12,
+  "all_http_status": 422,
+  "all_details": "Historic authorization reference missing",
+  "cases": [
+    "baseline",
+    "active_xmlid_signed",
+    "active_id_lower_signed",
+    "active_id_upper_signed",
+    "active_ns_Id_signed",
+    "active_xmlid_post",
+    "active_href_signed",
+    "active_authref_signed",
+    "archive_hist_xmlid",
+    "archive_hist_lower",
+    "archive_hist_upper",
+    "archive_hist_ns"
+  ],
+  "token_returned": false,
+  "flag_found": false,
+  "interpretation": "No evidence that XML ID/namespace aliases cause signer-selected or history-selected instruction mismatch to bypass the gate; original signed node and digest maintained."
+}
