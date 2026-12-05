@@ -22,3 +22,13 @@
 - **Observed:** controls 200 manifest, 200 migration note, 404 nonexistent. `%6danifest.json` 200 and byte-identical. `%2e`, `x/%2e%2e`, `x%2f..%2f` paths all 404 and same hash as nonexistent control.
 - **Result:** `dot_alias_verified=false`, `parent_public_equivalent_verified=false`; deeper parent and `app.py` requests intentionally skipped. No newly found document, flag, or reconciliation token.
 - **Evidence:** `results/alt03_sanitized.json` on this branch, Issue #3. Raw ZIP stays private.
+
+
+## E-ALT-004 — LOCAL_TEST_ONLY (2026-12-05)
+
+- **Hypothesis:** an advanced XML entity construction can read Python source even though ordinary XXE fails on XML-special characters.
+- **Method:** `py meridian_alt04_lxml_offline.py`; nine tests against throwaway synthetic local files; `lxml 6.1.1`, `libxml2 2.14.6`; **zero requests to Meridian**.
+- **Distinguishing outcomes:** direct external entity on normal text succeeded; on `<` or `<`+`&` failed. Internal subset CDATA/PE joining rejected. Controlled external DTD CDATA succeeded on `<`-only fixture, but failed on raw `&`. `data:` DTD did not resolve. XInclude required an explicit post-parse invocation.
+- **Status:** local technical finding, not a bypass, token, or flag.
+- **Archive:** `results/alt04_local.json` contains sanitized test results and versions. Script saved as `meridian_alt04_lxml_offline.py`.
+- **Next:** no server payload until evidence for a controllable DTD or another actual code-disclosure surface appears. Do not repeat old target `/app/app.py` XXE just to obtain the same parse error.
