@@ -100,3 +100,7 @@ Randomly provided ds:KeyInfo RSAKeyValue is not trusted by Meridian: original is
 ## 2026-12-05 decision after ALT-011–013
 Issuer-key substitution via document-supplied X509/RSAKeyValue has been rejected live (ALT-011 and main Stage26). Standard in-page client flow (main Stage28), arithmetic template evaluation in Narrative (ALT-012), and response-header source discovery (ALT-013) provide no new historic authorization reference. No valid `reconciliation_token` or real receipt ID is known.
 **Avoid retrying** KeyInfo variants, Jinja arithmetic, response headers, blind XXE file names, or URL encodings. Main Stage29 is already running a small grounded historic-ref ID comparison; do not overlap it. A useful next test requires a novel documented authorization artifact/schema or substantive response differing from `Historic authorization reference missing`. Explicitly distinguish this blocker from a demonstrated inability to obtain the flag. Any further live access should remain bounded and documented.
+
+## E-ALT-013 — next evidence gate
+
+Cross-track matrix saved at `notes/AUTHORIZATION_GAP_MATRIX.md` (Issue #20). Main Stage29 was prepared when last checked. **Wait for an actual new target signal** (historical authorization artifact, documented schema, or Stage29 error transition) before issuing further experiments. Stop speculative URL/XML/key/receipt enumerations. No new CTF server requests were made for ALT-013.
