@@ -82,3 +82,23 @@ Source: raw XML and trace.json files inside the private historic participant arc
 Original valid digest is `yx5cba6hpweVUq2T0JnHBPW8RB7c5B8EoL65fz352AQ=`; calculated canonical digest agrees for all 38. These historical signed documents were submitted to the real CTF previously, but the **digest audit itself is offline only**. RSA SignatureValue verification was *not* performed, and these snapshots may no longer be valid due to time/key changes (main Stage 20).
 
 This evidence rules out an unintended signed-reference digest mismatch as the reason for those specific 38 requests failing. It does not disclose where the historical authorization reference is stored or how it should be supplied. See sanitized `results/alt05_digest_audit.json` and reproducible `meridian_alt05_digest_audit.py`.
+
+
+## E-ALT-005 — подтверждённая привязка к реальным архивам (2026-12-05)
+
+Источник: локально проверенные пользовательские ZIP (handoff + Stage 10 + Stage 12); raw файлы не опубликованы. 0 запросов к Meridian в ходе ALT-5.
+
+| Группа | Проверено / обнаружено |
+|---|---|
+| Реальные trace.json | 10 архивов |
+| Первая разведка | 59 записей HTTP в сохранённом manifest |
+| Различные API-пути с реальными статусами | 13 |
+| Реальные ответы `POST /api/imports/reconcile` | 64 × HTTP 422 |
+| Реальные ответы `POST /api/imports/preview` | 47 × HTTP 200; встречались также 422 |
+| Реальные ответы `POST /api/imports/commit` | 2 × HTTP 422 |
+| Исключённые mock/smoketest члены ZIP | 16 |
+| Подтверждённый новый источник historic authorization | Отсутствует |
+
+**Ограничения:** подсчёты относятся только к трём доступным приватным архивам, а не ко всей истории сервера. Отдельные коды 429 в первичном manifest нельзя трактовать как отсутствие маршрута. Текст `RCPT-local` встречался в искусственном mock, **не** в настоящем подтверждённом receipt. Исходные ответы и подлинные подписи в публичный GitHub не добавлялись.
+
+См. `meridian_alt05_trace_audit.py`, `results/alt05_sanitized.json`. Это переоценка старой информации, а не новое сетевое подтверждение флага.
