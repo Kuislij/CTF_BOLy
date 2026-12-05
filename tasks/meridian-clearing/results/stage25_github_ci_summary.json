@@ -1,0 +1,24 @@
+{
+  "stage": 25,
+  "source": "GitHub Actions live CTF runner",
+  "workflow_runs": [
+    47513037311,
+    47513093198
+  ],
+  "samples_per_run": 17,
+  "control_get": 200,
+  "github_ci_success": true,
+  "reconcile": {
+    "count": 12,
+    "response": "422 Historic authorization reference missing",
+    "token_returned": false
+  },
+  "xxe_key_probe": {
+    "count": 4,
+    "response_http": 200,
+    "all_narratives_empty": true,
+    "does_not_prove_files_absent": true
+  },
+  "flag_observed": false,
+  "important": "No evidence of SQL/XPath injection execution and no readable private key at four guessed paths; rate delay 13s."
+}
