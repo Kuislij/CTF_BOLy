@@ -57,3 +57,8 @@ See `meridian_alt04_lxml_offline.py`, `results/alt04_local.json`, Issue #4.
 ## E-ALT-008 — settled batch receipt cross-lookup (2026-12-05)
 
 **CONFIRMED_NEGATIVE:** three read-only GETs against the known receipt handler for registered **Settled** batch IDs `CLR-2610-068`, `CLR-2610-062`, `CLR-2610-058` all returned identical 404 `application/json` (30 bytes; SHA256 `ae106a6bb9c3486d9c8f5656db6d4e275bf2a20b234620783b30183bc3dceb3c`). Therefore these settled batch IDs are not valid receipt identifiers. The pending batch 071 had already returned the same error in Stage22. No receipt ID, authorization, token or flag obtained. The one-time public encryption key was prepared to protect any positive data but was not used. See Issue #12 and `results/alt08_target.json`.
+
+
+## E-ALT-009 — public-key substitution ruled out (2026-12-05)
+
+**CONFIRMED_NEGATIVE:** live three-request KeyInfo trust-boundary differential in GitHub Actions run 47513387257. Original issuer signature plus arbitrary foreign `ds:KeyInfo/ds:RSAKeyValue` still reaches `422 Historic authorization reference missing`. Replacing SignatureValue with a locally cryptographically valid signature generated under that same foreign key changes the outcome to `422 Signature verification failed`. Signed node digest and SignedInfo are unchanged. Therefore this XMLDSig verifier uses the configured issuer trust key, not arbitrary supplied KeyInfo. No history reference or flag. Issue #14, `results/alt09_target.json`.
