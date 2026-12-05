@@ -1,0 +1,223 @@
+{
+  "stage": 20,
+  "utc": "2026-12-05T10:11:32.345411+00:00",
+  "goal": "Check whether older signed snapshots are accepted in legacy v2.4 / archived instruction contexts",
+  "signatures": {
+    "current": {
+      "signature_sha256": "f4c490cd67092ed32312",
+      "signed_info_sha256": "0642a8007f091953f226",
+      "signed_instruction_sha256": "8980751c1510ede8e09a",
+      "digest_sha256": "23202fd1d6c6d6bb6005",
+      "length": 1607
+    },
+    "stage8": {
+      "signature_sha256": "76ae3f66f93161d545d7",
+      "signed_info_sha256": "0642a8007f091953f226",
+      "signed_instruction_sha256": "8980751c1510ede8e09a",
+      "digest_sha256": "23202fd1d6c6d6bb6005",
+      "length": 1607
+    },
+    "stage10": {
+      "signature_sha256": "a658195578d229ff7f6d",
+      "signed_info_sha256": "0642a8007f091953f226",
+      "signed_instruction_sha256": "8980751c1510ede8e09a",
+      "digest_sha256": "23202fd1d6c6d6bb6005",
+      "length": 1607
+    }
+  },
+  "results": [
+    {
+      "name": "cache_no_store",
+      "method": "GET",
+      "status": 200,
+      "signature_sha256": "f4c490cd67092ed32312",
+      "signed_info_sha256": "0642a8007f091953f226",
+      "signed_instruction_sha256": "8980751c1510ede8e09a",
+      "digest_sha256": "23202fd1d6c6d6bb6005",
+      "length": 1607
+    },
+    {
+      "name": "cache_no_cache",
+      "method": "GET",
+      "status": 200,
+      "signature_sha256": "f4c490cd67092ed32312",
+      "signed_info_sha256": "0642a8007f091953f226",
+      "signed_instruction_sha256": "8980751c1510ede8e09a",
+      "digest_sha256": "23202fd1d6c6d6bb6005",
+      "length": 1607
+    },
+    {
+      "name": "cache_revalidate",
+      "method": "GET",
+      "status": 200,
+      "signature_sha256": "f4c490cd67092ed32312",
+      "signed_info_sha256": "0642a8007f091953f226",
+      "signed_instruction_sha256": "8980751c1510ede8e09a",
+      "digest_sha256": "23202fd1d6c6d6bb6005",
+      "length": 1607
+    },
+    {
+      "name": "current_preview",
+      "method": "PREVIEW",
+      "status": 200,
+      "ok": true,
+      "detail": "",
+      "token_returned": false,
+      "signature_state": "Pending validation"
+    },
+    {
+      "name": "stage8_preview",
+      "method": "PREVIEW",
+      "status": 200,
+      "ok": true,
+      "detail": "",
+      "token_returned": false,
+      "signature_state": "Pending validation"
+    },
+    {
+      "name": "stage10_preview",
+      "method": "PREVIEW",
+      "status": 200,
+      "ok": true,
+      "detail": "",
+      "token_returned": false,
+      "signature_state": "Pending validation"
+    },
+    {
+      "name": "current_v31_original",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "current_v24_original",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "current_v31_wrapped_same",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "current_v31_wrapped_release",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "current_v24_wrapped_release",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Historic authorization reference missing",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage8_v31_original",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage8_v24_original",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage8_v31_wrapped_same",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage8_v31_wrapped_release",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage8_v24_wrapped_release",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage10_v31_original",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage10_v24_original",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage10_v31_wrapped_same",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage10_v31_wrapped_release",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    },
+    {
+      "name": "stage10_v24_wrapped_release",
+      "method": "RECONCILE",
+      "status": 422,
+      "ok": false,
+      "detail": "Signature verification failed",
+      "token_returned": false,
+      "signature_state": ""
+    }
+  ],
+  "note": "No commit. No raw XML, cookie or token persisted. Archived signatures are not secret keys."
+}
